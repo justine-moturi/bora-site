@@ -6,6 +6,53 @@
   --border:#e5e7eb;--input:#e5e7eb}
 body{background:#fff}
 .bg-secondary{box-shadow:0 0 0 1px var(--border)}
+</style><style id="soracredit-brand">
+/* SoraCredit brand palette. Bright colours on navy or as decoration; the -ink
+   shades are for small text on white (all pass WCAG AA there). */
+:root{--sc-navy:#05063e;--sc-green:#33cc34;--sc-orange:#f6a315;--sc-pink:#ea67b7;--sc-purple:#c43bed;
+  --sc-green-ink:#1a7f1b;--sc-orange-ink:#a85f00;--sc-pink-ink:#b8287a;--sc-purple-ink:#8a1fbf;
+  --sc-stripe:linear-gradient(90deg,var(--sc-orange) 0 25%,var(--sc-green) 25% 50%,var(--sc-pink) 50% 75%,var(--sc-purple) 75% 100%)}
+/* Brand stripe under the nav and above the footer */
+nav.sticky{border-bottom-color:transparent}
+nav.sticky::after,footer::before{content:"";position:absolute;left:0;right:0;height:3px;background:var(--sc-stripe)}
+nav.sticky::after{bottom:-1px}
+footer{position:relative;border-top-color:transparent!important}
+footer::before{top:-1px}
+/* Hero */
+.bora-hero:not(.bora-hero--light) .eyebrow{color:var(--sc-orange)}
+/* Feature cards: one brand colour each */
+.lg\:grid-cols-4>div{border-top:4px solid var(--sc-orange)}
+.lg\:grid-cols-4>div:nth-child(2){border-top-color:var(--sc-green)}
+.lg\:grid-cols-4>div:nth-child(3){border-top-color:var(--sc-pink)}
+.lg\:grid-cols-4>div:nth-child(4){border-top-color:var(--sc-purple)}
+/* Carousel */
+.bpc-dots .bpc-dot[aria-current="true"]{background:var(--sc-purple)}
+/* Traction numbers */
+#traction .grid>div:nth-child(1)>p:first-child{color:var(--sc-green)}
+#traction .grid>div:nth-child(2)>p:first-child{color:var(--sc-orange)}
+#traction .grid>div:nth-child(3)>p:first-child{color:var(--sc-pink)}
+/* Section labels: coloured text and a short bar */
+main>section p.text-xs.uppercase::before{content:"";display:block;width:24px;height:3px;border-radius:2px;margin-bottom:.75rem;background:currentColor}
+main>section:nth-of-type(3) p.text-xs.uppercase{color:var(--sc-purple-ink)}
+main>section:nth-of-type(4) p.text-xs.uppercase{color:var(--sc-green-ink)}
+main>section:nth-of-type(5) p.text-xs.uppercase{color:var(--sc-orange-ink)}
+main>section:nth-of-type(6) p.text-xs.uppercase{color:var(--sc-pink-ink)}
+main>section:nth-of-type(7) p.text-xs.uppercase{color:var(--sc-purple-ink)}
+/* Member quotes */
+main>section:nth-of-type(3) article{border-left:3px solid var(--sc-pink);padding-left:1.25rem}
+main>section:nth-of-type(3) article:nth-child(2){border-left-color:var(--sc-purple)}
+/* App and access bullets */
+main>section:nth-of-type(4) li:nth-child(1)>span{background:var(--sc-green)}
+main>section:nth-of-type(4) li:nth-child(2)>span{background:var(--sc-orange)}
+main>section:nth-of-type(4) li>span{width:.5rem;height:.5rem;margin-top:.6rem}
+/* Team: coloured ring on each photo */
+#team .sm\:grid-cols-2>div img.rounded-full{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--sc-orange)}
+#team .sm\:grid-cols-2>div:nth-child(2) img.rounded-full{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--sc-green)}
+#team .sm\:grid-cols-2>div:nth-child(3) img.rounded-full{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--sc-pink)}
+#team .sm\:grid-cols-2>div:nth-child(4) img.rounded-full{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--sc-purple)}
+/* Contact button in brand green, like the hero */
+#contact .bg-primary{background:var(--sc-green);color:var(--sc-navy);font-weight:600}
+#contact .bg-primary:hover{background:#2eb82f}
 </style></head><body><!--$--><main class="min-h-screen"><nav class="sticky top-0 z-50 border-b border-border/60 bg-background/75 backdrop-blur-xl"><div class="mx-auto flex h-14 max-w-6xl items-center justify-between px-6"><a href="#" aria-label="SoraCredit home" style="display:flex;align-items:center"><img src="assets/soracredit-mark.png" alt="SoraCredit" style="height:42px;width:auto"></a><div class="flex items-center gap-6 text-sm"><a href="#traction" class="hidden text-muted-foreground hover:text-foreground sm:inline">Traction</a><a href="#team" class="hidden text-muted-foreground hover:text-foreground sm:inline">Team</a><a href="#contact" class="inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 disabled:cursor-not-allowed [&amp;_svg]:pointer-events-none [&amp;_svg]:size-4 [&amp;_svg]:shrink-0 bg-primary text-primary-foreground shadow hover:bg-primary/90 h-9 px-4 py-2 rounded-full font-semibold">Contact the founder</a></div></div></nav><header class="bora-hero">
 <style>
 .bora-hero{position:relative;height:clamp(560px,calc(100svh - 3.5rem),920px);display:flex;align-items:flex-end;overflow:hidden;color:#fff}
