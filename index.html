@@ -12,16 +12,12 @@ body{background:#fff}
 :root{--sc-navy:#05063e;--sc-green:#33cc34;--sc-orange:#f6a315;--sc-pink:#ea67b7;--sc-purple:#c43bed;
   --sc-green-ink:#1a7f1b;--sc-orange-ink:#a85f00;--sc-pink-ink:#b8287a;--sc-purple-ink:#8a1fbf;
   --sc-stripe:linear-gradient(90deg,var(--sc-orange) 0 25%,var(--sc-green) 25% 50%,var(--sc-pink) 50% 75%,var(--sc-purple) 75% 100%)}
-/* Brand stripe above the footer (none under the nav: the green hero sits there) */
-footer::before{content:"";position:absolute;left:0;right:0;height:3px;background:var(--sc-stripe)}
+/* Brand stripe under the nav and above the footer */
+nav.sticky{border-bottom-color:transparent}
+nav.sticky::after,footer::before{content:"";position:absolute;left:0;right:0;height:3px;background:var(--sc-stripe)}
+nav.sticky::after{bottom:-1px}
 footer{position:relative;border-top-color:transparent!important}
 footer::before{top:-1px}
-/* Navy top nav */
-nav.sticky{background:var(--sc-navy);border-bottom-color:var(--sc-navy)}
-nav.sticky a.text-muted-foreground{color:rgba(255,255,255,.8)}
-nav.sticky a.text-muted-foreground:hover{color:#fff}
-nav.sticky a.bg-primary{background:var(--sc-green);color:var(--sc-navy)}
-nav.sticky a.bg-primary:hover{background:#2eb82f}
 /* Hero */
 .bora-hero:not(.bora-hero--light) .eyebrow{color:var(--sc-orange)}
 /* Feature cards: one brand colour each */
@@ -57,7 +53,7 @@ main>section:nth-of-type(4) li>span{width:.5rem;height:.5rem;margin-top:.6rem}
 /* Contact button in brand green, like the hero */
 #contact .bg-primary{background:var(--sc-green);color:var(--sc-navy);font-weight:600}
 #contact .bg-primary:hover{background:#2eb82f}
-</style></head><body><!--$--><main class="min-h-screen"><nav class="sticky top-0 z-50 border-b border-border/60 bg-background/75 backdrop-blur-xl"><div class="mx-auto flex h-14 max-w-6xl items-center justify-between px-6"><a href="#" aria-label="SoraCredit home" style="display:flex;align-items:center"><img src="assets/soracredit-mark.png" alt="SoraCredit" style="height:42px;width:auto"></a><div class="flex items-center gap-6 text-sm"><a href="#traction" class="hidden text-muted-foreground hover:text-foreground sm:inline">Traction</a><a href="#team" class="hidden text-muted-foreground hover:text-foreground sm:inline">Team</a><a href="#contact" class="inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 disabled:cursor-not-allowed [&amp;_svg]:pointer-events-none [&amp;_svg]:size-4 [&amp;_svg]:shrink-0 bg-primary text-primary-foreground shadow hover:bg-primary/90 h-9 px-4 py-2 rounded-full font-semibold">Contact the founder</a></div></div></nav><header class="bora-hero bora-hero--light">
+</style></head><body><!--$--><main class="min-h-screen"><nav class="sticky top-0 z-50 border-b border-border/60 bg-background/75 backdrop-blur-xl"><div class="mx-auto flex h-14 max-w-6xl items-center justify-between px-6"><a href="#" aria-label="SoraCredit home" style="display:flex;align-items:center"><img src="assets/soracredit-mark.png" alt="SoraCredit" style="height:42px;width:auto"></a><div class="flex items-center gap-6 text-sm"><a href="#traction" class="hidden text-muted-foreground hover:text-foreground sm:inline">Traction</a><a href="#team" class="hidden text-muted-foreground hover:text-foreground sm:inline">Team</a><a href="#contact" class="inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 disabled:cursor-not-allowed [&amp;_svg]:pointer-events-none [&amp;_svg]:size-4 [&amp;_svg]:shrink-0 bg-primary text-primary-foreground shadow hover:bg-primary/90 h-9 px-4 py-2 rounded-full font-semibold">Contact the founder</a></div></div></nav><header class="bora-hero">
 <style>
 .bora-hero{position:relative;height:clamp(560px,calc(100svh - 3.5rem),920px);display:flex;align-items:flex-end;overflow:hidden;color:#fff}
 .bora-hero{background:#05063e;container-type:size}
