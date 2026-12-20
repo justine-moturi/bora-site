@@ -44,7 +44,7 @@ assert LOVABLE not in s, "leftover preview link"
 form = re.search(r"<form\b.*?</form>", s, flags=re.S)
 assert form
 s = s[:form.start()] + (
-    '<div class="mt-8"><a href="mailto:justinemoturi02@gmail.com?subject=Bora%20enquiry" '
+    '<div class="mt-8"><a href="mailto:justinemoturi02@gmail.com?subject=SoraCredit%20enquiry" '
     'class="inline-flex items-center justify-center whitespace-nowrap text-sm font-medium '
     'bg-primary text-primary-foreground shadow hover:bg-primary/90 h-10 px-8 rounded-full">'
     'Email us</a></div>'

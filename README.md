@@ -1,6 +1,6 @@
-# Bora website
+# SoraCredit website
 
-Marketing site for Bora, microlending for Kenya's women's groups. Plain static HTML: `index.html` plus `assets/`.
+Marketing site for SoraCredit (formerly Bora), microlending for Kenya's women's groups. Plain static HTML: `index.html` plus `assets/`.
 
 ## Deploying
 
