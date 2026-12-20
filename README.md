@@ -4,7 +4,7 @@ Marketing site for SoraCredit (formerly Bora), microlending for Kenya's women's 
 
 ## Deploying
 
-Hosted on GitHub Pages at https://justine-moturi.github.io/bora-site/. There is one environment: every commit pushed to `main` deploys to the live site within a minute or two.
+Hosted on GitHub Pages at https://soracredit.app/ (custom domain; DNS at Squarespace). There is one environment: every commit pushed to `main` deploys to the live site within a minute or two.
 
 ```sh
 git add -A

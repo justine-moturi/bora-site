@@ -58,7 +58,7 @@ s = re.sub(r' data-tsd-source="[^"]*"', "", s)
 
 # 6b. Search and link previews: canonical URL, and a preview image hosted on
 # this site instead of Lovable's storage.
-SITE = "https://boraapp.org/"
+SITE = "https://soracredit.app/"
 s = re.sub(r'(<meta (?:property="og:image"|name="twitter:image") content=")[^"]*(")',
            r"\1" + SITE + r"assets/social-preview.jpg\2", s)
 assert "r2.dev" not in s, "leftover Lovable preview image"
