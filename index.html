@@ -6,54 +6,162 @@
   --border:#e5e7eb;--input:#e5e7eb}
 body{background:#fff}
 .bg-secondary{box-shadow:0 0 0 1px var(--border)}
-</style><style id="soracredit-brand">
-/* SoraCredit brand palette. Bright colours on navy or as decoration; the -ink
-   shades are for small text on white (all pass WCAG AA there). */
-:root{--sc-navy:#05063e;--sc-green:#33cc34;--sc-orange:#f6a315;--sc-pink:#ea67b7;--sc-purple:#c43bed;
-  --sc-green-ink:#1a7f1b;--sc-orange-ink:#a85f00;--sc-pink-ink:#b8287a;--sc-purple-ink:#8a1fbf;
-  --sc-stripe:linear-gradient(90deg,var(--sc-orange) 0 25%,var(--sc-green) 25% 50%,var(--sc-pink) 50% 75%,var(--sc-purple) 75% 100%)}
-/* Brand stripe under the nav and above the footer */
-nav.sticky{border-bottom-color:transparent}
-nav.sticky::after,footer::before{content:"";position:absolute;left:0;right:0;height:3px;background:var(--sc-stripe)}
-nav.sticky::after{bottom:-1px}
-footer{position:relative;border-top-color:transparent!important}
-footer::before{top:-1px}
-/* Hero */
-.bora-hero:not(.bora-hero--light) .eyebrow{color:var(--sc-orange)}
-/* Feature cards: one brand colour each */
-.lg\:grid-cols-4>div{border-top:4px solid var(--sc-orange)}
-.lg\:grid-cols-4>div:nth-child(2){border-top-color:var(--sc-green)}
-.lg\:grid-cols-4>div:nth-child(3){border-top-color:var(--sc-pink)}
-.lg\:grid-cols-4>div:nth-child(4){border-top-color:var(--sc-purple)}
-/* Carousel */
-.bpc-dots .bpc-dot[aria-current="true"]{background:var(--sc-purple)}
-/* Traction numbers */
-#traction .grid>div:nth-child(1)>p:first-child{color:var(--sc-green)}
-#traction .grid>div:nth-child(2)>p:first-child{color:var(--sc-orange)}
-#traction .grid>div:nth-child(3)>p:first-child{color:var(--sc-pink)}
-/* Section labels: coloured text and a short bar */
-main>section p.text-xs.uppercase::before{content:"";display:block;width:24px;height:3px;border-radius:2px;margin-bottom:.75rem;background:currentColor}
-main>section:nth-of-type(3) p.text-xs.uppercase{color:var(--sc-purple-ink)}
-main>section:nth-of-type(4) p.text-xs.uppercase{color:var(--sc-green-ink)}
-main>section:nth-of-type(5) p.text-xs.uppercase{color:var(--sc-orange-ink)}
-main>section:nth-of-type(6) p.text-xs.uppercase{color:var(--sc-pink-ink)}
-main>section:nth-of-type(7) p.text-xs.uppercase{color:var(--sc-purple-ink)}
-/* Member quotes */
-main>section:nth-of-type(3) article{border-left:3px solid var(--sc-pink);padding-left:1.25rem}
-main>section:nth-of-type(3) article:nth-child(2){border-left-color:var(--sc-purple)}
-/* App and access bullets */
-main>section:nth-of-type(4) li:nth-child(1)>span{background:var(--sc-green)}
-main>section:nth-of-type(4) li:nth-child(2)>span{background:var(--sc-orange)}
-main>section:nth-of-type(4) li>span{width:.5rem;height:.5rem;margin-top:.6rem}
-/* Team: coloured ring on each photo */
-#team .sm\:grid-cols-2>div img.rounded-full{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--sc-orange)}
-#team .sm\:grid-cols-2>div:nth-child(2) img.rounded-full{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--sc-green)}
-#team .sm\:grid-cols-2>div:nth-child(3) img.rounded-full{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--sc-pink)}
-#team .sm\:grid-cols-2>div:nth-child(4) img.rounded-full{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--sc-purple)}
-/* Contact button in brand green, like the hero */
-#contact .bg-primary{background:var(--sc-green);color:var(--sc-navy);font-weight:600}
-#contact .bg-primary:hover{background:#2eb82f}
-</style></head><body><!--$--><main class="min-h-screen"><nav class="sticky top-0 z-50 border-b border-border/60 bg-background/75 backdrop-blur-xl"><div class="mx-auto flex h-14 max-w-6xl items-center justify-between px-6"><a href="#" aria-label="SoraCredit home" style="display:flex;align-items:center"><img src="assets/soracredit-mark.png" alt="SoraCredit" style="height:42px;width:auto"></a><div class="flex items-center gap-6 text-sm"><a href="#traction" class="hidden text-muted-foreground hover:text-foreground sm:inline">Traction</a><a href="#team" class="hidden text-muted-foreground hover:text-foreground sm:inline">Team</a><a href="#contact" class="inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 disabled:cursor-not-allowed [&amp;_svg]:pointer-events-none [&amp;_svg]:size-4 [&amp;_svg]:shrink-0 bg-primary text-primary-foreground shadow hover:bg-primary/90 h-9 px-4 py-2 rounded-full font-semibold">Contact the founder</a></div></div></nav><header class="bora-hero">
+</style><style id="sc-tokens">
+/* ===== Design tokens: every colour, size, space and radius on the page comes from here ===== */
+:root{
+  /* Colour */
+  --c-navy:#05063e; --c-ink:#0b0c3f; --c-muted:#2f3250; --c-surface:#f5f6f8; --c-white:#fff;
+  --c-on-dark:#fff; --c-on-dark-muted:#e4e5ee;
+  --c-green:#33cc34; --c-green-hover:#4fe050; --c-orange:#f6a315; --c-pink:#ea67b7; --c-purple:#c43bed;
+  --c-green-ink:#1a7f1b; --c-orange-ink:#a85f00; --c-pink-ink:#b8287a; --c-purple-ink:#8a1fbf;
+  --c-stripe:linear-gradient(90deg,var(--c-orange) 0 25%,var(--c-green) 25% 50%,var(--c-pink) 50% 75%,var(--c-purple) 75% 100%);
+  /* Type: one family, five sizes */
+  --font:Manrope,system-ui,sans-serif;
+  --fs-h1:clamp(2.5rem,4.4vw,3.5rem);   /* 40 -> 56px */
+  --fs-h2:clamp(1.75rem,3vw,2.25rem);   /* 28 -> 36px */
+  --fs-h3:1.375rem;                     /* 22px */
+  --fs-lead:1.25rem;                    /* 20px, intro text */
+  --fs-body:1.1875rem;                  /* 19px */
+  --fs-small:1.0625rem;                 /* 17px, the smallest text on the page */
+  --lh-tight:1.1; --lh-body:1.6;
+  /* Space */
+  --space-1:.5rem; --space-2:1rem; --space-3:1.5rem; --space-4:2rem; --space-5:3rem; --space-6:4rem;
+  --space-section:clamp(5rem,10vw,8rem);
+  /* Layout */
+  --content:72rem; --gutter:1.5rem; --label-col:180px;
+  /* Radius */
+  --radius-sm:4px; --radius:8px; --radius-round:999px;
+  /* Carousel / Tailwind variables mapped onto the tokens */
+  --foreground:var(--c-ink); --muted-foreground:var(--c-muted); --ring:var(--c-navy); --border:#e5e7eb;
+}
+body{font-family:var(--font);font-size:var(--fs-body);font-weight:500;line-height:var(--lh-body);color:var(--c-ink);background:var(--c-white);-webkit-font-smoothing:antialiased}
+.c-wrap{max-width:var(--content);margin:0 auto;padding:0 var(--gutter)}
+.c-sec{padding:var(--space-section) 0}
+.c-h1{font-size:var(--fs-h1);line-height:var(--lh-tight);font-weight:800;letter-spacing:-.02em}
+.c-h2{font-size:var(--fs-h2);line-height:var(--lh-tight);font-weight:800;letter-spacing:-.015em;margin-bottom:var(--space-4)}
+.c-h3{font-size:var(--fs-h3);line-height:1.3;font-weight:700}
+.c-small{font-size:var(--fs-small)}
+.c-muted{color:var(--c-muted)}
+.c-dark{background:var(--c-navy);color:var(--c-on-dark)}
+
+/* Focus and hover */
+:focus-visible{outline:3px solid var(--c-navy);outline-offset:3px;border-radius:var(--radius-sm)}
+.c-dark :focus-visible{outline-color:var(--c-on-dark)}
+.c-link{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:transparent;transition:text-decoration-color .15s}
+.c-link:hover{text-decoration-color:currentColor}
+
+/* Buttons: one shape, three fills */
+.c-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-1);min-height:3rem;padding:0 var(--space-3);
+  border-radius:var(--radius);border:2px solid transparent;font-size:var(--fs-small);font-weight:700;line-height:1;white-space:nowrap;transition:background .15s,color .15s,border-color .15s}
+.c-btn--green{background:var(--c-green);color:var(--c-navy)}
+.c-btn--green:hover{background:var(--c-green-hover)}
+.c-btn--navy{background:var(--c-navy);color:var(--c-on-dark)}
+.c-btn--navy:hover{background:#1c1e66}
+.c-btn--outline{border-color:var(--c-on-dark);color:var(--c-on-dark)}
+.c-btn--outline:hover{background:var(--c-on-dark);color:var(--c-navy)}
+
+/* Nav */
+.c-nav{position:sticky;top:0;z-index:50;background:var(--c-white)}
+.c-nav::after,.c-footer::before{content:"";position:absolute;left:0;right:0;height:3px;background:var(--c-stripe)}
+.c-nav::after{bottom:0}
+.c-nav .c-wrap{display:flex;align-items:center;justify-content:space-between;height:4.5rem}
+.c-nav img{height:42px;width:auto}
+.c-nav ul{display:flex;align-items:center;gap:var(--space-4);font-size:var(--fs-small);font-weight:600}
+.c-nav li.c-hide-sm{display:none}
+@media (min-width:640px){.c-nav li.c-hide-sm{display:list-item}}
+.c-nav .c-btn{min-height:2.75rem;padding:0 var(--space-2)}
+
+/* Hero: static, one message */
+.c-hero{padding:var(--space-6) 0}
+.c-hero .c-wrap{display:grid;gap:var(--space-5);align-items:center}
+@media (min-width:900px){.c-hero .c-wrap{grid-template-columns:1fr 1fr;gap:var(--space-6)}.c-hero{padding:var(--space-section) 0}}
+.c-eyebrow{font-size:var(--fs-small);font-weight:700;color:var(--c-orange);margin-bottom:var(--space-2)}
+.c-hero .c-lead{margin-top:var(--space-3);max-width:32rem;color:var(--c-on-dark-muted)}
+.c-ctas{display:flex;flex-wrap:wrap;gap:var(--space-2);margin-top:var(--space-4)}
+.c-photo{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:var(--radius)}
+
+/* Offer cards */
+.c-cards{display:grid;gap:var(--space-3);margin-top:var(--space-5)}
+@media (min-width:640px){.c-cards{grid-template-columns:1fr 1fr}}
+@media (min-width:1024px){.c-cards{grid-template-columns:repeat(4,1fr)}}
+.c-card{background:var(--c-surface);border-radius:var(--radius);padding:var(--space-4) var(--space-3);border-top:4px solid var(--c-orange)}
+.c-card:nth-child(2){border-top-color:var(--c-green)}
+.c-card:nth-child(3){border-top-color:var(--c-pink)}
+.c-card:nth-child(4){border-top-color:var(--c-purple)}
+.c-card p{margin-top:var(--space-1)}
+.c-rates{margin-top:var(--space-5)}
+.c-rates strong{font-size:var(--fs-h3);font-weight:800}
+
+/* Carousel: kept, with a lighter shadow and type from the scale */
+.c-app .bpc{margin-top:var(--space-5)}
+.c-app .bpc-phone{box-shadow:0 0 0 2px #2a2f3a,0 12px 24px -14px rgba(15,23,42,.35)}
+.c-app .bpc-caption{font-size:var(--fs-body);font-weight:700}
+.c-app .bpc-hint{font-size:var(--fs-small);color:var(--c-muted)}
+.c-app .bpc-dots .bpc-dot[aria-current="true"]{background:var(--c-purple)}
+.c-app .bpc-btn{width:44px;height:44px}
+
+/* Traction */
+.c-traction img{height:clamp(48px,7vw,80px);width:auto;max-width:100%;margin-bottom:var(--space-5)}
+.c-stats{display:grid;gap:var(--space-4);margin-top:var(--space-3)}
+@media (min-width:640px){.c-stats{grid-template-columns:repeat(3,1fr)}}
+.c-stat{font-size:var(--fs-h1);line-height:1;font-weight:800;letter-spacing:-.02em;white-space:nowrap;color:var(--c-green)}
+.c-stats>div:nth-child(2) .c-stat{color:var(--c-orange)}
+.c-stats>div:nth-child(3) .c-stat{color:var(--c-pink)}
+.c-stats p+p{margin-top:var(--space-1);color:var(--c-on-dark);font-size:var(--fs-body)}
+
+/* Label + content rows */
+.c-row{display:grid;gap:var(--space-3)}
+@media (min-width:768px){.c-row{grid-template-columns:var(--label-col) 1fr;gap:var(--space-5)}}
+.c-label{font-size:var(--fs-small);font-weight:800;letter-spacing:.01em;color:var(--c-purple-ink)}
+.c-label::before{content:"";display:block;width:24px;height:3px;border-radius:var(--radius-sm);margin-bottom:var(--space-1);background:currentColor}
+.c-label--green{color:var(--c-green-ink)} .c-label--orange{color:var(--c-orange-ink)} .c-label--pink{color:var(--c-pink-ink)}
+.c-dark .c-label{color:var(--c-on-dark-muted)}
+
+/* Quotes */
+.c-quotes{display:grid;gap:var(--space-5)}
+@media (min-width:640px){.c-quotes{grid-template-columns:1fr 1fr}}
+.c-quotes article{border-left:3px solid var(--c-pink);padding-left:var(--space-3)}
+.c-quotes article:nth-child(2){border-left-color:var(--c-purple)}
+.c-quotes p{margin-top:var(--space-2)}
+.c-photos{display:grid;gap:var(--space-3);margin-top:var(--space-5)}
+@media (min-width:640px){.c-photos{grid-template-columns:1fr 1fr}}
+
+/* App and access list */
+.c-list li{display:flex;gap:var(--space-2);align-items:baseline;padding:var(--space-1) 0}
+.c-list li::before{content:"";flex-shrink:0;width:.5rem;height:.5rem;border-radius:var(--radius-round);background:var(--c-green);transform:translateY(-.15em)}
+.c-list li:nth-child(2)::before{background:var(--c-orange)}
+
+/* Team */
+.c-team{display:grid;gap:var(--space-5)}
+@media (min-width:640px){.c-team{grid-template-columns:1fr 1fr}}
+.c-team>div{display:flex;gap:var(--space-3);align-items:flex-start}
+.c-team img{width:72px;height:72px;flex-shrink:0;border-radius:var(--radius-round);object-fit:cover;box-shadow:0 0 0 3px var(--c-white),0 0 0 6px var(--c-orange)}
+.c-team>div:nth-child(2) img{box-shadow:0 0 0 3px var(--c-white),0 0 0 6px var(--c-green)}
+.c-team>div:nth-child(3) img{box-shadow:0 0 0 3px var(--c-white),0 0 0 6px var(--c-pink)}
+.c-team>div:nth-child(4) img{box-shadow:0 0 0 3px var(--c-white),0 0 0 6px var(--c-purple)}
+.c-role{font-size:var(--fs-small);font-weight:700}
+.c-team p+p{margin-top:var(--space-1)}
+
+/* Contact */
+.c-email{font-size:var(--fs-h3);font-weight:700;color:var(--c-navy)}
+.c-contact .c-btn{margin-top:var(--space-4)}
+
+/* Footer */
+.c-footer{position:relative;padding:var(--space-5) 0}
+.c-footer::before{top:0}
+.c-footer .c-wrap{display:flex;align-items:center;justify-content:space-between;gap:var(--space-2)}
+.c-footer img{height:36px;width:auto}
+</style></head><body><!--$--><main class="min-h-screen">
+<nav class="c-nav"><div class="c-wrap">
+<a href="#" aria-label="SoraCredit home"><img src="assets/soracredit-mark.png" alt="SoraCredit"></a>
+<ul>
+<li class="c-hide-sm"><a class="c-link" href="#traction">Traction</a></li>
+<li class="c-hide-sm"><a class="c-link" href="#team">Team</a></li>
+<li><a class="c-btn c-btn--navy" href="#contact">Contact the founder</a></li>
+</ul>
+</div></nav>
+
+<header class="bora-hero">
 <style>
 .bora-hero{position:relative;height:clamp(560px,calc(100svh - 3.5rem),920px);display:flex;align-items:flex-end;overflow:hidden;color:#fff}
 .bora-hero{background:#05063e;container-type:size}
@@ -101,16 +209,22 @@ main>section:nth-of-type(4) li>span{width:.5rem;height:.5rem;margin-top:.6rem}
 .bora-hero.bora-hero--green .ctas .bg-primary:hover{background:#15175a}
 .bora-hero--green .ghost{border-color:rgba(5,6,62,.55);color:#05063e;font-weight:600}
 .bora-hero--green .ghost:hover{background:rgba(5,6,62,.08)}
+
+/* Clean-up: hero text on the type scale, buttons on the shared style */
+.bora-hero h1{font-size:var(--fs-h1);line-height:var(--lh-tight);margin-top:var(--space-2)}
+.bora-hero .eyebrow{font-size:var(--fs-small);font-weight:700;color:var(--c-orange)}
+.bora-hero .lead{font-size:var(--fs-lead);font-weight:500;color:#fff;margin-top:var(--space-3)}
+.bora-hero .ctas{margin-top:var(--space-4);gap:var(--space-2)}
+.bora-hero .c-btn{text-shadow:none}
+.bora-hero .bora-hero-inner{max-width:var(--content);padding-left:var(--gutter);padding-right:var(--gutter)}
+.bora-hero :focus-visible{outline-color:#fff}
 </style>
 <div class="bora-reel-band" aria-hidden="true"></div><p class="bora-hero-tagline">For the women who keep Kenya’s markets running.</p>
 <div class="bora-hero-inner">
 <p class="eyebrow">Loans for Kenya’s women’s groups</p>
-<h1 class="mt-4">Apply and get<br>a business loan.</h1>
+<h1>Apply and get<br>a business loan.</h1>
 <p class="lead">Easy-to-access loans for women’s groups. We vet and credit score their groups using proprietary technology. Simple to apply, with money in hours.</p>
-<div class="ctas">
-<a href="#contact" class="inline-flex items-center justify-center whitespace-nowrap text-sm font-medium bg-primary text-primary-foreground shadow hover:bg-primary/90 h-10 px-8 rounded-full">Contact the founder</a>
-<a href="#traction" class="ghost">See traction ›</a>
-</div>
+<div class="ctas"><a class="c-btn c-btn--green" href="#contact">Contact the founder</a><a class="c-btn c-btn--outline" href="#traction">See traction ›</a></div>
 </div>
 <script>
 /* Curved photo reel: a vanilla port of the "Tilted Grid Hero" component.
@@ -254,7 +368,18 @@ main>section:nth-of-type(4) li>span{width:.5rem;height:.5rem;margin-top:.6rem}
     render(next);
   }).observe(root);
 })();
-</script></header><section class="mx-auto max-w-6xl px-6 py-24"><h2 class="text-center text-3xl font-bold tracking-tight md:text-5xl">Easy from the first tap.</h2><div class="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4"><div class="rounded-lg bg-secondary p-7"><h3 class="text-lg font-bold">Loans for women’s groups</h3><p class="mt-2 text-sm text-muted-foreground">Easy access to credit, together.</p></div><div class="rounded-lg bg-secondary p-7"><h3 class="text-lg font-bold">Credit score groups</h3><p class="mt-2 text-sm text-muted-foreground">Using proprietary technology.</p></div><div class="rounded-lg bg-secondary p-7"><h3 class="text-lg font-bold">Money in hours</h3><p class="mt-2 text-sm text-muted-foreground">A simple application, without branch visits.</p></div><div class="rounded-lg bg-secondary p-7"><h3 class="text-lg font-bold">Early payments, rewarded</h3><p class="mt-2 text-sm text-muted-foreground">We reward those who pay early.</p></div></div><p class="mt-10 text-center text-muted-foreground"><span class="text-2xl font-extrabold text-foreground">Low rates.</span> No deposit.</p><style>
+</script></header>
+
+<section class="c-sec c-app"><div class="c-wrap">
+<h2 class="c-h2">Easy from the first tap.</h2>
+<div class="c-cards">
+<div class="c-card"><h3 class="c-h3">Loans for women’s groups</h3><p class="c-muted">Easy access to credit, together.</p></div>
+<div class="c-card"><h3 class="c-h3">Credit score groups</h3><p class="c-muted">Using proprietary technology.</p></div>
+<div class="c-card"><h3 class="c-h3">Money in hours</h3><p class="c-muted">A simple application, without branch visits.</p></div>
+<div class="c-card"><h3 class="c-h3">Early payments, rewarded</h3><p class="c-muted">We reward those who pay early.</p></div>
+</div>
+<p class="c-rates c-muted"><strong style="color:var(--c-ink)">Low rates.</strong> No deposit.</p>
+<style>
 .bpc{margin-top:3.5rem;display:flex;flex-direction:column;align-items:center;--w:260px;--off:170px}
 .bpc-stage{position:relative;width:100%;height:calc(var(--w) * 19.5 / 9 + 20px);touch-action:pan-y;user-select:none;cursor:grab}
 .bpc-stage:active{cursor:grabbing}
@@ -344,5 +469,68 @@ main>section:nth-of-type(4) li>span{width:.5rem;height:.5rem;margin-top:.6rem}
   go(0);
   start();
 })();
-</script></section><section id="traction" class="bg-foreground px-6 py-24 text-background"><div class="mx-auto max-w-6xl text-center"><img src="assets/soracredit-logo-white.png" alt="SoraCredit" loading="lazy" style="display:block;margin:0 auto 4rem;height:clamp(52px,8vw,96px);width:auto;max-width:100%"><p class="text-sm font-semibold uppercase tracking-[0.2em] text-primary-foreground/60">Traction</p><div class="mt-14 grid gap-10 sm:grid-cols-3"><div><p class="text-5xl font-extrabold tracking-tight whitespace-nowrap" style="font-size:clamp(3rem,5vw,4rem);line-height:1">+1,967%</p><p class="mt-2 text-background/60">member growth in 2 months</p></div><div><p class="text-5xl font-extrabold tracking-tight whitespace-nowrap" style="font-size:clamp(3rem,5vw,4rem);line-height:1">310+</p><p class="mt-2 text-background/60">users</p></div><div><p class="text-5xl font-extrabold tracking-tight whitespace-nowrap" style="font-size:clamp(3rem,5vw,4rem);line-height:1">0%</p><p class="mt-2 text-background/60">defaults</p></div></div></div></section><section class="border-t border-border py-20 md:py-28"><div class="mx-auto grid max-w-5xl gap-10 px-6 md:grid-cols-[180px_1fr]"><p class="pt-1 text-xs font-semibold uppercase tracking-[0.2em] text-primary">Member voices</p><div><div class="grid gap-8 sm:grid-cols-2"><article><h3 class="text-lg font-bold">Omondi Otieno</h3><p class="mt-4 text-lg leading-relaxed text-muted-foreground">“I plan to grow my loan with SoraCredit to KES 100,000, working towards eventually building a house.”</p></article><article><h3 class="text-lg font-bold">Eunice Manano</h3><p class="mt-4 text-lg leading-relaxed text-muted-foreground">“SoraCredit’s loans are cheaper and friendlier. As members, we feel cared for and supported, so our hard work can bring us real benefits.”</p></article></div><div class="mt-10 grid gap-4 sm:grid-cols-2"><img src="assets/market-women.jpg" alt="Women selling fresh produce at a market" loading="lazy" class="aspect-[3/2] w-full rounded-lg object-cover"><img src="assets/vegetable-business.jpg" alt="A vegetable seller at her market stall" loading="lazy" class="aspect-[3/2] w-full rounded-lg object-cover"></div></div></div></section><section class="border-t border-border py-20 md:py-28"><div class="mx-auto grid max-w-5xl gap-10 px-6 md:grid-cols-[180px_1fr]"><p class="pt-1 text-xs font-semibold uppercase tracking-[0.2em] text-primary">App and access</p><div><h2 class="mb-8 text-2xl font-bold tracking-tight md:text-4xl">Easy access, from your phone.</h2><ul class="divide-y divide-border border-y border-border"><li class="flex gap-4 py-4 text-lg"><span class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary"></span>Receive loans through M-Pesa</li><li class="flex gap-4 py-4 text-lg"><span class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary"></span>Keep up to date with SMS updates</li></ul></div></div></section><section class="border-t border-border py-20 md:py-28"><div class="mx-auto grid max-w-5xl gap-10 px-6 md:grid-cols-[180px_1fr]"><p class="pt-1 text-xs font-semibold uppercase tracking-[0.2em] text-primary">The founder story</p><div><h2 class="mb-8 text-2xl font-bold tracking-tight md:text-4xl">Raised by women’s groups.</h2><p class="max-w-2xl text-lg leading-relaxed text-muted-foreground">I grew up watching women’s groups build family homes and pay school fees, one contribution at a time. SoraCredit exists to give those groups the fair, fast credit they’ve always deserved.</p></div></div></section><section id="team" class="border-t border-border py-20 md:py-28"><div class="mx-auto grid max-w-5xl gap-10 px-6 md:grid-cols-[180px_1fr]"><p class="pt-1 text-xs font-semibold uppercase tracking-[0.2em] text-primary">Team</p><div><div class="grid gap-8 sm:grid-cols-2"><div class="flex gap-5"><img src="assets/justine-moturi.jpg" alt="Justine Moturi" loading="lazy" class="h-16 w-16 shrink-0 rounded-full object-cover"><div><h3 class="text-lg font-bold">Justine Moturi</h3><p class="text-sm text-primary">Co-founder &amp; CEO</p><p class="mt-2 text-muted-foreground">Former Lead Product Manager at Trivelta, experience building payment infrastructure handling $500M a year for 3 million users. Dartmouth College BA in Economics.</p></div></div><div class="flex gap-5"><img src="assets/wema-goodness.jpg" alt="Wema Goodness" loading="lazy" class="h-16 w-16 shrink-0 rounded-full object-cover"><div><h3 class="text-lg font-bold">Wema Goodness</h3><p class="text-sm text-primary">Co-founder &amp; CTO</p><p class="mt-2 text-muted-foreground">Full-stack engineer with 3+ years of experience building secure, scalable web and mobile applications. University of Nairobi graduate and CTO at Lilbel Solutions.</p></div></div><div class="flex gap-5"><img src="assets/yu-lin.jpg" alt="Yu Lin" loading="lazy" class="h-16 w-16 shrink-0 rounded-full object-cover"><div><h3 class="text-lg font-bold">Yu Lin</h3><p class="text-sm text-primary">Co-founder &amp; COO</p><p class="mt-2 text-muted-foreground">Startup founder and senior backend engineer with 8+ years building production SaaS and distributed systems, including a real-time platform processing $6M+ in monthly transaction volume. M.S. in Computer Science from Northeastern University.</p></div></div><div class="flex gap-5"><img src="assets/gladys-nyabonyi.jpg" alt="Gladys Nyabonyi" loading="lazy" class="h-16 w-16 shrink-0 rounded-full object-cover"><div><h3 class="text-lg font-bold">Gladys Nyabonyi</h3><p class="text-sm text-primary">Co-founder &amp; CMO</p><p class="mt-2 text-muted-foreground">Business owner and women’s group (chama) member. Kenya-based market expert.</p></div></div></div></div></div></section><section id="contact" class="border-t border-border py-20 md:py-28"><div class="mx-auto grid max-w-5xl gap-10 px-6 md:grid-cols-[180px_1fr]"><p class="pt-1 text-xs font-semibold uppercase tracking-[0.2em] text-primary">Contact</p><div><h2 class="mb-8 text-2xl font-bold tracking-tight md:text-4xl">Talk to the founder.</h2><a href="mailto:admin@jgyholdings.com" class="text-lg font-semibold text-primary underline-offset-4 hover:underline">admin@jgyholdings.com</a><div class="mt-8"><a href="mailto:admin@jgyholdings.com?subject=SoraCredit%20enquiry" class="inline-flex items-center justify-center whitespace-nowrap text-sm font-medium bg-primary text-primary-foreground shadow hover:bg-primary/90 h-10 px-8 rounded-full">Email us</a></div></div></div></section><footer class="border-t border-border py-10"><div class="mx-auto flex max-w-5xl items-center justify-between px-6 text-sm text-muted-foreground"><img src="assets/soracredit-logo.png" alt="SoraCredit" style="height:36px;width:auto"><span>© <!-- -->2026<!-- --> SoraCredit</span></div></footer></main>
+</script>
+</div></section>
+
+<section id="traction" class="c-sec c-dark c-traction"><div class="c-wrap">
+<img src="assets/soracredit-logo-white.png" alt="SoraCredit" loading="lazy">
+<h2 class="c-label">Traction</h2>
+<div class="c-stats">
+<div><p class="c-stat">+1,967%</p><p>member growth in 2 months</p></div>
+<div><p class="c-stat">310+</p><p>users</p></div>
+<div><p class="c-stat">0%</p><p>defaults</p></div>
+</div>
+</div></section>
+
+<section class="c-sec"><div class="c-wrap c-row">
+<h2 class="c-label">Member voices</h2>
+<div>
+<div class="c-quotes">
+<article><h3 class="c-h3">Omondi Otieno</h3><p class="c-muted">“I plan to grow my loan with SoraCredit to KES 100,000, working towards eventually building a house.”</p></article>
+<article><h3 class="c-h3">Eunice Manano</h3><p class="c-muted">“SoraCredit’s loans are cheaper and friendlier. As members, we feel cared for and supported, so our hard work can bring us real benefits.”</p></article>
+</div>
+<div class="c-photos">
+<img class="c-photo" src="assets/market-women.jpg" alt="Women selling fresh produce at a market" loading="lazy">
+<img class="c-photo" src="assets/vegetable-business.jpg" alt="A vegetable seller at her market stall" loading="lazy">
+</div>
+</div>
+</div></section>
+
+<section class="c-sec" style="padding-top:0"><div class="c-wrap c-row">
+<p class="c-label c-label--green">App and access</p>
+<div>
+<h2 class="c-h2">Easy access, from your phone.</h2>
+<ul class="c-list"><li>Receive loans through M-Pesa</li><li>Keep up to date with SMS updates</li></ul>
+</div>
+</div></section>
+
+<section class="c-sec" style="padding-top:0"><div class="c-wrap c-row">
+<h2 class="c-label c-label--orange">The founder story</h2>
+<p class="c-muted" style="max-width:42rem">I grew up watching women’s groups build family homes and pay school fees, one contribution at a time. SoraCredit exists to give those groups the fair, fast credit they’ve always deserved.</p>
+</div></section>
+
+<section id="team" class="c-sec" style="padding-top:0"><div class="c-wrap c-row">
+<h2 class="c-label c-label--pink">Team</h2>
+<div class="c-team">
+<div><img src="assets/justine-moturi.jpg" alt="Justine Moturi" loading="lazy"><div><h3 class="c-h3">Justine Moturi</h3><p class="c-role">Co-founder &amp; CEO</p><p class="c-muted">Former Lead Product Manager at Trivelta, experience building payment infrastructure handling $500M a year for 3 million users. Dartmouth College BA in Economics.</p></div></div>
+<div><img src="assets/wema-goodness.jpg" alt="Wema Goodness" loading="lazy"><div><h3 class="c-h3">Wema Goodness</h3><p class="c-role">Co-founder &amp; CTO</p><p class="c-muted">Full-stack engineer with 3+ years of experience building secure, scalable web and mobile applications. University of Nairobi graduate and CTO at Lilbel Solutions.</p></div></div>
+<div><img src="assets/yu-lin.jpg" alt="Yu Lin" loading="lazy"><div><h3 class="c-h3">Yu Lin</h3><p class="c-role">Co-founder &amp; COO</p><p class="c-muted">Startup founder and senior backend engineer with 8+ years building production SaaS and distributed systems, including a real-time platform processing $6M+ in monthly transaction volume. M.S. in Computer Science from Northeastern University.</p></div></div>
+<div><img src="assets/gladys-nyabonyi.jpg" alt="Gladys Nyabonyi" loading="lazy"><div><h3 class="c-h3">Gladys Nyabonyi</h3><p class="c-role">Co-founder &amp; CMO</p><p class="c-muted">Business owner and women’s group (chama) member. Kenya-based market expert.</p></div></div>
+</div>
+</div></section>
+
+<section id="contact" class="c-sec c-contact" style="padding-top:0"><div class="c-wrap c-row">
+<p class="c-label">Contact</p>
+<div>
+<h2 class="c-h2">Talk to the founder.</h2>
+<a class="c-email c-link" href="mailto:admin@jgyholdings.com">admin@jgyholdings.com</a>
+<div><a class="c-btn c-btn--green" href="mailto:admin@jgyholdings.com?subject=SoraCredit%20enquiry">Email us</a></div>
+</div>
+</div></section>
+
+<footer class="c-footer"><div class="c-wrap">
+<img src="assets/soracredit-logo.png" alt="SoraCredit">
+<span class="c-small c-muted">© 2026 SoraCredit</span>
+</div></footer>
+</main>
 </body></html>
