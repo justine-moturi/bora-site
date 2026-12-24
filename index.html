@@ -253,7 +253,8 @@ body{font-family:var(--font);font-size:var(--fs-body);font-weight:500;line-heigh
   .bora-hero{height:clamp(760px,calc(100svh - 4.5rem),980px)}
   .bora-reel-band{z-index:1}
   .bora-hero::after{display:none}
-  .bora-hero-tagline{z-index:0;max-width:none;font-size:clamp(2.25rem,5.4vw,4.75rem);line-height:1;letter-spacing:-.03em;text-shadow:none;color:rgba(255,255,255,.92)}
+  .bora-hero-tagline{z-index:3;max-width:none;font-size:clamp(2.25rem,5.4vw,4.75rem);line-height:1;letter-spacing:-.03em;color:#fff;
+    text-shadow:0 2px 4px rgba(0,0,0,.55),0 4px 24px rgba(0,0,0,.6),0 0 48px rgba(5,6,62,.5)}  /* in front of the photos (user request) */
   .bora-hero .bora-hero-inner{z-index:2}
   .bora-hero .bora-hero-inner::before{content:"";position:absolute;z-index:-1;left:-40vw;right:-10vw;top:-3rem;bottom:0;
     background:linear-gradient(to top,var(--c-navy) 0%,var(--c-navy) 55%,rgba(5,6,62,0) 100%);pointer-events:none}
