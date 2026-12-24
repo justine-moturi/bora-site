@@ -144,16 +144,25 @@ body{font-family:var(--font);font-size:var(--fs-body);font-weight:500;line-heigh
 .c-role{font-size:var(--fs-small);font-weight:700}
 .c-team p+p{margin-top:var(--space-1)}
 
-/* Where we've worked and studied: logos on white, no boxes. Heights are set
-   per logo so wide wordmarks and tall crests look the same size; --logo-scale
-   shrinks them all together on smaller screens. */
-.c-logos{--logo-scale:1}
-.c-logos ul{display:grid;grid-template-columns:repeat(2,1fr);align-items:center;gap:var(--space-5) var(--space-4)}
-@media (min-width:640px){.c-logos ul{grid-template-columns:repeat(3,1fr)}}
-@media (min-width:1024px){.c-logos ul{grid-template-columns:repeat(4,1fr);gap:var(--space-6) var(--space-5)}}
-@media (max-width:639px){.c-logos{--logo-scale:.75}}
-.c-logos li{display:flex;align-items:center;min-height:calc(88px * var(--logo-scale))}
-.c-logos img{width:auto;height:calc(var(--logo-h) * var(--logo-scale));max-width:100%;object-fit:contain;object-position:left center}
+/* Where we've worked and studied: a slow, looping logo strip. Logos sit on
+   white with no boxes; heights are set per logo so they look the same size.
+   Pauses on hover and with the Pause button; still for reduced-motion users. */
+.c-logos{--logo-scale:1;--logo-gap:4.5rem}
+@media (max-width:639px){.c-logos{--logo-scale:.7;--logo-gap:3rem}}
+.c-logos-head{display:flex;align-items:baseline;justify-content:space-between;gap:var(--space-3)}
+.c-marquee-toggle{flex-shrink:0;background:none;border:0;padding:var(--space-1) 0;font:inherit;font-size:var(--fs-small);font-weight:700;color:var(--c-navy);cursor:pointer}
+.c-marquee{overflow:hidden;padding:var(--space-2) 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.c-marquee-track{display:flex;width:max-content;animation:c-marquee 45s linear infinite}
+.c-marquee:hover .c-marquee-track,.c-marquee-track.is-paused{animation-play-state:paused}
+.c-marquee ul{display:flex;align-items:center;flex-shrink:0;gap:var(--logo-gap);padding-right:var(--logo-gap)}
+.c-marquee img{display:block;width:auto;max-width:none;height:calc(var(--logo-h) * var(--logo-scale))}
+@keyframes c-marquee{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){
+  .c-marquee-track{animation:none;width:auto}
+  .c-marquee{-webkit-mask-image:none;mask-image:none;max-width:var(--content);margin:0 auto;padding:var(--space-2) var(--gutter)}
+  .c-marquee ul{flex-wrap:wrap;flex-shrink:1;row-gap:var(--space-5)}
+  .c-marquee ul[aria-hidden],.c-marquee-toggle{display:none}
+}
 .l-dartmouth{--logo-h:30px} .l-uon{--logo-h:88px} .l-trivelta{--logo-h:40px} .l-rebet{--logo-h:42px}
 .l-somtel{--logo-h:74px} .l-later{--logo-h:52px} .l-plymouth{--logo-h:46px}
 /* Contact */
@@ -546,7 +555,10 @@ body{font-family:var(--font);font-size:var(--fs-body);font-weight:500;line-heigh
 </div></section>
 
 <section class="c-sec c-logos" style="padding-top:0" aria-labelledby="c-logos-h"><div class="c-wrap">
-<h2 class="c-h2" id="c-logos-h">Where we’ve worked and studied</h2>
+<div class="c-logos-head"><h2 class="c-h2" id="c-logos-h">Where we’ve worked and studied</h2>
+<button type="button" class="c-marquee-toggle c-link" aria-pressed="false">Pause</button></div>
+</div>
+<div class="c-marquee"><div class="c-marquee-track">
 <ul>
 <li><img class="l-dartmouth" src="assets/logo-dartmouth.svg" alt="Dartmouth" loading="lazy"></li>
 <li><img class="l-uon" src="assets/logo-uon.png" alt="University of Nairobi" loading="lazy"></li>
@@ -556,7 +568,21 @@ body{font-family:var(--font);font-size:var(--fs-body);font-weight:500;line-heigh
 <li><img class="l-later" src="assets/logo-later.svg" alt="Later" loading="lazy"></li>
 <li><img class="l-plymouth" src="assets/logo-plymouth-rock.svg" alt="Plymouth Rock Assurance" loading="lazy"></li>
 </ul>
-</div></section>
+<ul aria-hidden="true">
+<li><img class="l-dartmouth" src="assets/logo-dartmouth.svg" alt="" loading="lazy"></li>
+<li><img class="l-uon" src="assets/logo-uon.png" alt="" loading="lazy"></li>
+<li><img class="l-trivelta" src="assets/logo-trivelta.png" alt="" loading="lazy"></li>
+<li><img class="l-rebet" src="assets/logo-rebet.svg" alt="" loading="lazy"></li>
+<li><img class="l-somtel" src="assets/logo-somtel.png" alt="" loading="lazy"></li>
+<li><img class="l-later" src="assets/logo-later.svg" alt="" loading="lazy"></li>
+<li><img class="l-plymouth" src="assets/logo-plymouth-rock.svg" alt="" loading="lazy"></li>
+</ul>
+</div></div>
+<script>
+(function(){var b=document.querySelector('.c-marquee-toggle'),t=document.querySelector('.c-marquee-track');if(!b||!t)return;
+b.addEventListener('click',function(){var p=t.classList.toggle('is-paused');b.setAttribute('aria-pressed',p);b.textContent=p?'Play':'Pause';});})();
+</script>
+</section>
 
 <footer class="c-footer"><div class="c-wrap">
 <img src="assets/soracredit-logo.png" alt="SoraCredit">
