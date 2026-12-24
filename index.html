@@ -144,6 +144,14 @@ body{font-family:var(--font);font-size:var(--fs-body);font-weight:500;line-heigh
 .c-role{font-size:var(--fs-small);font-weight:700}
 .c-team p+p{margin-top:var(--space-1)}
 
+/* Where we've worked and studied: logos on white, no boxes. Heights are set
+   per logo so wide wordmarks and tall crests look the same size. */
+.c-logos h3{margin-bottom:var(--space-4)}
+.c-logos ul{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-4) var(--space-3)}
+.c-logos img{width:auto;height:var(--logo-h,32px);max-width:100%}
+.l-dartmouth{--logo-h:21px} .l-uon{--logo-h:56px} .l-trivelta{--logo-h:25px} .l-rebet{--logo-h:27px}
+.l-somtel{--logo-h:48px} .l-later{--logo-h:32px} .l-plymouth{--logo-h:28px}
+@media (max-width:767px){.c-logos ul{display:grid;grid-template-columns:repeat(2,1fr);justify-items:start;gap:var(--space-4) var(--space-3)}}
 /* Contact */
 .c-email{font-size:var(--fs-h3);font-weight:700;color:var(--c-navy)}
 .c-contact .c-btn{margin-top:var(--space-4)}
@@ -522,6 +530,19 @@ body{font-family:var(--font);font-size:var(--fs-body);font-weight:500;line-heigh
 <div><img src="assets/yu-lin.jpg" alt="Yu Lin" loading="lazy"><div><h3 class="c-h3">Yu Lin</h3><p class="c-role">Co-founder &amp; COO</p><p class="c-muted">Startup founder and senior backend engineer with 8+ years building production SaaS and distributed systems, including a real-time platform processing $6M+ in monthly transaction volume. M.S. in Computer Science from Northeastern University.</p></div></div>
 <div><img src="assets/gladys-nyabonyi.jpg" alt="Gladys Nyabonyi" loading="lazy"><div><h3 class="c-h3">Gladys Nyabonyi</h3><p class="c-role">Co-founder &amp; CMO</p><p class="c-muted">Business owner and women’s group (chama) member. Kenya-based market expert.</p></div></div>
 </div>
+</div></section>
+
+<section class="c-sec c-logos" style="padding-top:0" aria-labelledby="c-logos-h"><div class="c-wrap">
+<h3 class="c-h3" id="c-logos-h">Where we’ve worked and studied</h3>
+<ul>
+<li><img class="l-dartmouth" src="assets/logo-dartmouth.svg" alt="Dartmouth" loading="lazy"></li>
+<li><img class="l-uon" src="assets/logo-uon.png" alt="University of Nairobi" loading="lazy"></li>
+<li><img class="l-trivelta" src="assets/logo-trivelta.png" alt="Trivelta" loading="lazy"></li>
+<li><img class="l-rebet" src="assets/logo-rebet.svg" alt="ReBet" loading="lazy"></li>
+<li><img class="l-somtel" src="assets/logo-somtel.png" alt="Somtel" loading="lazy"></li>
+<li><img class="l-later" src="assets/logo-later.svg" alt="Later" loading="lazy"></li>
+<li><img class="l-plymouth" src="assets/logo-plymouth-rock.svg" alt="Plymouth Rock Assurance" loading="lazy"></li>
+</ul>
 </div></section>
 
 <section id="contact" class="c-sec c-contact" style="padding-top:0"><div class="c-wrap c-row">
