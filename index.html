@@ -71,7 +71,7 @@ body{font-family:var(--font);font-size:var(--fs-body);font-weight:500;line-heigh
 .c-nav ul{display:flex;align-items:center;gap:var(--space-4);font-size:var(--fs-small);font-weight:600}
 .c-nav li.c-hide-sm{display:none}
 @media (min-width:640px){.c-nav li.c-hide-sm{display:list-item}}
-.c-nav .c-btn{min-height:2.75rem;padding:0 var(--space-2)}
+.c-nav .c-btn{min-height:2.75rem;padding:0 var(--space-2);gap:0}
 
 /* Hero: static, one message */
 .c-hero{padding:var(--space-6) 0}
@@ -244,6 +244,20 @@ body{font-family:var(--font);font-size:var(--fs-body);font-weight:500;line-heigh
 /* Phones: room for the larger text below the photo row */
 @media (max-width:640px){.bora-hero{height:clamp(820px,calc(100svh - 4.5rem),960px)}}
 @media (max-width:350px){.bora-hero{height:clamp(900px,calc(100svh - 4.5rem),1000px)}}
+
+/* Photos in front (desktop and tablets): the reel sits above the tagline with no
+   dark fade over it; the headline block stays on top so it is always readable.
+   Phones keep the tagline in front, because tiles there swing close to the
+   viewer and would hide it. */
+@media (min-width:641px){
+  .bora-hero{height:clamp(760px,calc(100svh - 4.5rem),980px)}
+  .bora-reel-band{z-index:1}
+  .bora-hero::after{display:none}
+  .bora-hero-tagline{z-index:0;max-width:none;font-size:clamp(2.25rem,5.4vw,4.75rem);line-height:1;letter-spacing:-.03em;text-shadow:none;color:rgba(255,255,255,.92)}
+  .bora-hero .bora-hero-inner{z-index:2}
+  .bora-hero .bora-hero-inner::before{content:"";position:absolute;z-index:-1;left:-40vw;right:-10vw;top:-3rem;bottom:0;
+    background:linear-gradient(to top,var(--c-navy) 0%,var(--c-navy) 55%,rgba(5,6,62,0) 100%);pointer-events:none}
+}
 </style>
 <div class="bora-reel-band" aria-hidden="true"></div><p class="bora-hero-tagline">For the women who keep Kenya’s markets running.</p>
 <div class="bora-hero-inner">
@@ -279,9 +293,9 @@ body{font-family:var(--font);font-size:var(--fs-body);font-weight:500;line-heigh
   // clear of the headline and buttons below.
   function fit(width) {
     var small = width < 640;
-    TILE_HEIGHT = small ? 24 : 36;  // % of the section's height
-    AXIS = small ? 23 : 40;         // vertical centre of the row, % of the section
-    MAX_WIDTH = small ? 70 : 55;    // widest a tile can be, % of the section's width
+    TILE_HEIGHT = small ? 27 : 46;  // % of the section's height
+    AXIS = small ? 28 : 47;         // vertical centre of the row, % of the section
+    MAX_WIDTH = small ? 76 : 72;    // widest a tile can be, % of the section's width
     // Camera distance as a multiple of the cylinder's radius. Further back on
     // phones, so the ends swell less and stay clear of the text.
     CAMERA = small ? 2.4 : 1.6;
