@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="preload" as="image" href="assets/soracredit-logo.png"><link rel="preload" as="image" href="assets/app-welcome.png"><link rel="stylesheet" href="assets/fonts.css" data-precedence="default"><link rel="stylesheet" href="assets/styles-CHO7MefO.css" data-precedence="default"><title>SoraCredit — Microlending for Africa's saving groups</title><meta name="description" content="Easy loans for Africa's saving groups. Apply and get money in hours, with low rates, no deposit, and rewards for paying early."><meta property="og:title" content="SoraCredit — Microlending for Africa's saving groups"><meta property="og:description" content="Accessible loans for saving groups. Money in hours, no deposit, and rewards for those who pay early."><meta property="og:type" content="website"><meta property="og:url" content="https://soracredit.app/"><link rel="canonical" href="https://soracredit.app/"><meta name="twitter:card" content="summary_large_image"><link rel="preconnect" href="https://fonts.googleapis.com/"><link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="anonymous"><link rel="icon" href="assets/favicon.png" type="image/png" sizes="512x512"><link rel="icon" href="favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="preload" as="image" href="assets/soracredit-logo-640.png"><link rel="stylesheet" href="assets/fonts.css" data-precedence="default"><link rel="stylesheet" href="assets/styles-CHO7MefO.css" data-precedence="default"><title>SoraCredit — Microlending for Africa's saving groups</title><meta name="description" content="Easy loans for Africa's saving groups. Apply and get money in hours, with low rates, no deposit, and rewards for paying early."><meta property="og:title" content="SoraCredit — Microlending for Africa's saving groups"><meta property="og:description" content="Accessible loans for saving groups. Money in hours, no deposit, and rewards for those who pay early."><meta property="og:type" content="website"><meta property="og:url" content="https://soracredit.app/"><link rel="canonical" href="https://soracredit.app/"><meta name="twitter:card" content="summary_large_image"><link rel="preconnect" href="https://fonts.googleapis.com/"><link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="anonymous"><link rel="icon" href="assets/favicon.png" type="image/png" sizes="512x512"><link rel="icon" href="favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 
 <meta name="twitter:title" content="SoraCredit — Microlending for Africa&#x27;s saving groups"><meta name="twitter:description" content="Accessible loans for saving groups. Money in hours, no deposit, and rewards for those who pay early."><meta property="og:image" content="https://soracredit.app/assets/social-preview.jpg"><meta name="twitter:image" content="https://soracredit.app/assets/social-preview.jpg"><style id="bora-white">
 :root{--primary:#05063e;--primary-foreground:#fff;--ring:#c43bed;--foreground:#0b0c3f;--background:#fff;--secondary:#fff;--muted:#f5f5f5;--accent:#f1f1f1;--accent-foreground:#1f2937;
@@ -174,9 +174,37 @@ body{font-family:var(--font);font-size:var(--fs-body);font-weight:500;line-heigh
 .c-footer::before{top:0}
 .c-footer .c-wrap{display:flex;align-items:center;justify-content:space-between;gap:var(--space-2)}
 .c-footer img{height:36px;width:auto}
-</style></head><body><!--$--><main class="min-h-screen">
+</style><style id="sc-mobile">
+/* Mobile pass */
+/* The app carousel's side phones hung past the right edge, so the page scrolled sideways */
+.c-app{overflow-x:clip}
+/* Touch targets: at least 44px for links and buttons, 24px for the carousel dots */
+.c-nav a:first-child{display:inline-flex;align-items:center;min-height:44px}
+.c-email{display:inline-block;padding:var(--space-1) 0}
+.c-marquee-toggle{min-height:44px;min-width:44px}
+.bpc-dots{gap:0}
+.bpc-dot{box-sizing:content-box;border:8px solid transparent!important;background-clip:padding-box}
+@media (max-width:639px){
+  /* Offer cards: tighter, so the four of them take less scrolling */
+  .c-card{padding:var(--space-3)}
+  /* Hero buttons: full width, easy to hit */
+  .bora-hero .ctas{display:grid;grid-template-columns:1fr}
+  .bora-hero .ctas .c-btn{width:100%}
+  /* Team: photo beside name and role, bio full width below (was a narrow column) */
+  .c-team>div{display:grid;grid-template-columns:auto 1fr;column-gap:var(--space-3);row-gap:0;align-items:center}
+  .c-team>div>img{grid-row:1/3;width:64px;height:64px}
+  .c-team>div>div{display:contents}
+  .c-team .c-h3{align-self:end}
+  .c-team .c-role{align-self:start}
+  .c-team p.c-muted{grid-column:1/-1;margin-top:var(--space-2)}
+}
+/* Very narrow phones: slightly smaller logo so it doesn't touch the Contact button */
+@media (max-width:359px){.c-nav img{height:28px}}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+</style>
+</head><body><!--$--><main class="min-h-screen">
 <nav class="c-nav"><div class="c-wrap">
-<a href="#" aria-label="SoraCredit home"><img src="assets/soracredit-logo.png" alt="SoraCredit" width="1464" height="282"></a>
+<a href="#" aria-label="SoraCredit home"><img src="assets/soracredit-logo-640.png" alt="SoraCredit" width="640" height="123"></a>
 <ul>
 <li class="c-hide-sm"><a class="c-link" href="#traction">Traction</a></li>
 <li class="c-hide-sm"><a class="c-link" href="#team">Team</a></li>
@@ -278,11 +306,9 @@ body{font-family:var(--font);font-size:var(--fs-body);font-weight:500;line-heigh
   if (!root) return;
   var band = root.querySelector(".bora-reel-band");
 
-  var IMAGES = [
-    "assets/reel-market-stall.jpg",
-    "assets/reel-fruit-seller.jpg",
-    "assets/reel-rice-sellers.jpg"
-  ];
+  var IMAGES = window.innerWidth < 640
+    ? ["assets/reel-market-stall-800.jpg", "assets/reel-fruit-seller-800.jpg", "assets/reel-rice-sellers-800.jpg"]
+    : ["assets/reel-market-stall.jpg", "assets/reel-fruit-seller.jpg", "assets/reel-rice-sellers.jpg"];
   var SPEED = 4;          // seconds for the row to advance one tile
   var TILE_HEIGHT, AXIS, MAX_WIDTH;  // set per screen size in fit()
   var ASPECT = 16 / 9;
@@ -447,7 +473,7 @@ body{font-family:var(--font);font-size:var(--fs-body);font-weight:500;line-heigh
 @media (prefers-reduced-motion:reduce){.bpc-phone,.bpc-dot{transition:none}}
 </style>
 <div class="bpc" role="region" aria-roledescription="carousel" aria-label="SoraCredit app screens" data-captions="Get started in minutes|Track and repay your share|See your chama's progress">
-<div class="bpc-stage" aria-live="polite"><div class="bpc-phone" data-i="0" role="group" aria-roledescription="slide" aria-label="1 of 3: Get started in minutes"><div class="bpc-screen"><div class="bpc-island"></div><img src="assets/app-welcome.png" alt="SoraCredit app welcome screen: Borrow smart, grow together" draggable="false"></div></div><div class="bpc-phone" data-i="1" role="group" aria-roledescription="slide" aria-label="2 of 3: Track and repay your share"><div class="bpc-screen"><div class="bpc-island"></div><img src="assets/app-share.png" alt="SoraCredit app home screen showing your share of the chama loan, repayment progress and payment history" draggable="false"></div></div><div class="bpc-phone" data-i="2" role="group" aria-roledescription="slide" aria-label="3 of 3: See your chama's progress"><div class="bpc-screen"><div class="bpc-island"></div><img src="assets/app-chama.png" alt="SoraCredit app chama loan progress showing the group total and each member's repayments" draggable="false"></div></div></div>
+<div class="bpc-stage" aria-live="polite"><div class="bpc-phone" data-i="0" role="group" aria-roledescription="slide" aria-label="1 of 3: Get started in minutes"><div class="bpc-screen"><div class="bpc-island"></div><img src="assets/app-welcome.jpg" decoding="async" alt="SoraCredit app welcome screen: Borrow smart, grow together" draggable="false"></div></div><div class="bpc-phone" data-i="1" role="group" aria-roledescription="slide" aria-label="2 of 3: Track and repay your share"><div class="bpc-screen"><div class="bpc-island"></div><img src="assets/app-share.png" decoding="async" alt="SoraCredit app home screen showing your share of the chama loan, repayment progress and payment history" draggable="false"></div></div><div class="bpc-phone" data-i="2" role="group" aria-roledescription="slide" aria-label="3 of 3: See your chama's progress"><div class="bpc-screen"><div class="bpc-island"></div><img src="assets/app-chama.png" decoding="async" alt="SoraCredit app chama loan progress showing the group total and each member's repayments" draggable="false"></div></div></div>
 <p class="bpc-caption"></p>
 <div class="bpc-controls">
 <button type="button" class="bpc-btn" data-dir="-1" aria-label="Previous screen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
@@ -514,7 +540,7 @@ body{font-family:var(--font);font-size:var(--fs-body);font-weight:500;line-heigh
 </div></section>
 
 <section id="traction" class="c-sec c-dark c-traction"><div class="c-wrap">
-<img src="assets/soracredit-logo-white.png" alt="SoraCredit" loading="lazy">
+<img src="assets/soracredit-logo-white-900.png" alt="SoraCredit" width="900" height="173" loading="lazy" decoding="async">
 <h2 class="c-label">Traction</h2>
 <div class="c-stats">
 <div><p class="c-stat">+1,967%</p><p>member growth in 2 months</p></div>
@@ -531,8 +557,8 @@ body{font-family:var(--font);font-size:var(--fs-body);font-weight:500;line-heigh
 <article><h3 class="c-h3">Eunice Manano</h3><p class="c-muted">“SoraCredit’s loans are cheaper and friendlier. As members, we feel cared for and supported, so our hard work can bring us real benefits.”</p></article>
 </div>
 <div class="c-photos">
-<img class="c-photo" src="assets/market-women.jpg" alt="Businesses selling fresh produce at a market" loading="lazy">
-<img class="c-photo" src="assets/vegetable-business.jpg" alt="A vegetable seller at her market stall" loading="lazy">
+<img class="c-photo" src="assets/market-women-800.jpg" srcset="assets/market-women-800.jpg 800w, assets/market-women.jpg 1920w" sizes="(min-width:768px) 40vw, 100vw" decoding="async" alt="Businesses selling fresh produce at a market" loading="lazy">
+<img class="c-photo" src="assets/vegetable-business-800.jpg" srcset="assets/vegetable-business-800.jpg 800w, assets/vegetable-business.jpg 1920w" sizes="(min-width:768px) 40vw, 100vw" decoding="async" alt="A vegetable seller at her market stall" loading="lazy">
 </div>
 </div>
 </div></section>
@@ -600,7 +626,7 @@ b.addEventListener('click',function(){var p=t.classList.toggle('is-paused');b.se
 </section>
 
 <footer class="c-footer"><div class="c-wrap">
-<img src="assets/soracredit-logo.png" alt="SoraCredit">
+<img src="assets/soracredit-logo-640.png" alt="SoraCredit" width="640" height="123" loading="lazy" decoding="async">
 <span class="c-small c-muted">© 2026 SoraCredit</span>
 </div></footer>
 </main>
