@@ -81,6 +81,16 @@ for name in used:
     shutil.copy2(os.path.join(src_dir, src_name), os.path.join(out_dir, "assets", name))
 
 shutil.copy2(os.path.join(src_dir, "social-preview.jpg"), os.path.join(out_dir, "assets", "social-preview.jpg"))
+
+# 9. Remove assets the page no longer uses. Kept: the link-preview image, and the
+# brand logo files, which other places (emails, the app) may link to directly.
+BRAND = {"soracredit-logo.png", "soracredit-logo-white.png", "soracredit-mark.png",
+         "soracredit-wordmark.png", "soracredit-icon.png"}
+keep = set(used) | {"social-preview.jpg"} | BRAND
+for name in sorted(os.listdir(os.path.join(out_dir, "assets"))):
+    if name not in keep:
+        os.remove(os.path.join(out_dir, "assets", name))
+        print("removed unused asset:", name)
 open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8").write(s)
 print("index.html", len(s), "bytes")
 print("assets:", ", ".join(used))
