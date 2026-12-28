@@ -7,46 +7,110 @@ const $$ = (s) => [...document.querySelectorAll(s)];
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (!calm) document.documentElement.classList.add('anim');
 
-/* Hero: the photo, brand colour and app screen change together. */
-const hero = $('.hero');
-const stage = $('.stage');
-const steps = $$('.steps button');
-const photos = $$('.photos img');
-const screens = $$('.screen');
-const pause = $('.pause');
-let current = 0;
-let paused = calm;
-let visible = true;
-let timer;
+const NAVY = '#050542', GREEN = '#33CC33', AMBER = '#EE8004', ORCHID = '#E157C7', SNOW = '#FFF6EA';
 
-function show(i) {
-  current = i;
-  stage.dataset.step = i;
-  steps.forEach((b, n) => b.setAttribute('aria-pressed', n === i));
-  photos.forEach((p, n) => p.classList.toggle('on', n === i));
-  screens.forEach((s, n) => s.classList.toggle('on', n === i));
+/* Hero: a market seen from above. Each stall is [x, y, radius]; the five largest have a trader underneath. */
+const root = document.documentElement;
+const market = $('.market');
+const stalls = [[431, 710, 136], [720, 223, 130], [817, 666, 126], [132, 626, 124], [306, 229, 120], [542, 497, 88], [175, 406, 84], [888, 377, 82], [723, 464, 80], [898, 86, 78], [358, 457, 76], [239, 790, 56], [592, 69, 54], [466, 327, 52], [169, 103, 50], [465, 102, 48], [578, 351, 46]];
+// photo, its size when the stall is 1 unit in radius, and the point of the photo to centre on
+const traders = [
+  ['reel-market-stall', 1280 / 720, 4.6, 0.55, 0.42],
+  ['reel-fruit-seller', 1280 / 720, 3.9, 0.41, 0.43],
+  ['reel-rice-sellers', 1280 / 720, 5.4, 0.57, 0.3],
+  ['vegetable-business-800', 1600 / 1142, 5.2, 0.27, 0.25],
+  ['market-women-800', 1600 / 1067, 4.4, 0.24, 0.36],
+];
+const cloths = [[NAVY, SNOW], [GREEN, SNOW], [ORCHID, SNOW], [NAVY, GREEN], [ORCHID, NAVY], [SNOW, GREEN], [SNOW, ORCHID], [GREEN, NAVY]];
+const produce = [['#E2401B', '#C93213'], [GREEN, '#239b23'], ['#FFC53D', '#f0ae14'], ['#8f2f7d', '#74215f']];
+const at = (r, a) => `${(r * Math.cos(a)).toFixed(1)} ${(r * Math.sin(a)).toFixed(1)}`;
+
+function canopy(r, i) {
+  const n = r > 100 ? 12 : r > 60 ? 10 : 8;
+  const [one, two] = cloths[i % cloths.length];
+  const step = (Math.PI * 2) / n;
+  let cloth = '';
+  let edge = '';
+  for (let k = 0; k < n; k++) {
+    const s = k * step;
+    const dip = at(r * 0.93, s + step / 2);
+    cloth += `<path fill="${k % 2 ? two : one}" d="M0 0L${at(r, s)}Q${dip} ${at(r, s + step)}Z"/><path fill="#050542" opacity=".1" d="M0 0L${at(r, s)}Q${at(r * 0.955, s + step / 4)} ${at(r * 0.957, s + step / 2)}Z"/>`;
+    edge += `${k ? '' : `M${at(r, 0)}`}Q${dip} ${at(r, s + step)}`;
+  }
+  const ring = i % 3 === 1 ? `<circle r="${r * 0.58}" fill="none" stroke="${one}" stroke-width="${r * 0.13}"/>` : '';
+  return `<g class="canopy"><g transform="translate(${r * 0.07} ${r * 0.11})"><path d="${edge}Z" fill="${NAVY}" opacity=".25"/></g><g class="rock">${cloth}${ring}<circle r="${r * 0.09}" fill="${one === SNOW ? two : one}"/><circle r="${r * 0.045}" fill="#fff"/></g></g>`;
 }
-function schedule() {
-  clearTimeout(timer);
-  const run = !paused && visible && !document.hidden;
-  hero.classList.remove('playing');
-  if (!run) return;
-  void hero.offsetWidth; // restart the progress bar
-  hero.classList.add('playing');
-  timer = setTimeout(() => { show((current + 1) % steps.length); schedule(); }, 6000);
+function underneath(r, i) {
+  const R = r * 0.89;
+  if (traders[i]) {
+    const [name, ratio, scale, fx, fy] = traders[i];
+    const w = r * scale;
+    const hgt = w / ratio;
+    return `<clipPath id="c${i}"><circle r="${R}"/></clipPath><image clip-path="url(#c${i})" href="/assets/${name}.webp" x="${-w * fx}" y="${-hgt * fy}" width="${w}" height="${hgt}" preserveAspectRatio="none"/><circle r="${R}" fill="none" stroke="#fff" stroke-width="${r * 0.05}"/>`;
+  }
+  const [fruit, shade] = produce[i % produce.length];
+  let out = `<circle r="${r * 0.84}" fill="#8a4a12"/><circle r="${r * 0.76}" fill="#b0641e"/>`;
+  [[0, 1], [0.27, 6], [0.54, 12]].forEach(([d, n]) => {
+    for (let k = 0; k < n; k++) {
+      const p = at(r * d, (k / n) * Math.PI * 2 + d).split(' ');
+      out += `<circle cx="${p[0]}" cy="${p[1]}" r="${r * 0.135}" fill="${k % 3 ? fruit : shade}"/>`;
+    }
+  });
+  return out;
 }
-function setPaused(value, everything = false) {
-  paused = value;
-  if (everything) document.documentElement.classList.toggle('still', value);
-  hero.classList.toggle('paused', paused);
-  pause.setAttribute('aria-label', paused ? 'Play animations' : 'Pause animations');
-  schedule();
+/* Shoppers walk below the stalls, so they pass in and out of sight and never cross a face. */
+const routes = [
+  'M-40 250C180 160 330 420 520 330S820 180 1040 300', 'M1040 610C820 700 640 470 450 590S160 660 -40 540',
+  'M330 -40C420 160 250 330 380 500S560 740 470 900', 'M690 900C640 700 820 560 700 380S610 130 740 -40',
+  'M-40 760C200 720 380 820 600 760S880 700 1040 790', 'M1040 90C860 150 640 40 470 110S130 90 -40 60',
+];
+const shoppers = Array.from({ length: 14 }, (_, i) => ({ route: i % routes.length, offset: (i * 0.381) % 1, speed: 30 + ((i * 7) % 5) * 4 }));
+const coats = [NAVY, SNOW, ORCHID, GREEN, '#E2401B'];
+const shopper = (_, i) => `<g class="shopper"><ellipse cx="3" cy="5" rx="10" ry="19" fill="${NAVY}" opacity=".2"/><ellipse rx="9" ry="18" fill="${coats[i % 5]}"/>${i % 2 ? `<circle r="13" fill="#8a4a12"/><circle r="10.5" fill="#b0641e"/>${[[0, -5], [5, 2], [-5, 3], [0, 6]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="4" fill="${produce[i % 4][0]}"/>`).join('')}` : `<circle r="9" fill="${i % 4 ? '#1A1A1A' : coats[(i + 2) % 5]}"/>`}</g>`;
+
+const order = stalls.map((s, i) => [Math.hypot(s[0] - 500, s[1] - 430), i]).sort((p, q) => p[0] - q[0]).map(([, i]) => i);
+market.innerHTML = `${routes.map((d) => `<path class="route" d="${d}" fill="none"/>`).join('')}
+  <g>${shoppers.map(shopper).join('')}</g>
+  <g>${stalls.map(([x, y, r], i) => `<g transform="translate(${x} ${y})">${underneath(r, i)}</g>`).join('')}</g>
+  <g>${stalls.map(([x, y, r], i) => `<g class="stall" data-i="${i}" style="--n:${order.indexOf(i)}" transform="translate(${x} ${y})"><circle r="${r}" fill="transparent"/>${canopy(r, i)}</g>`).join('')}</g>`;
+
+const parasols = $$('.stall');
+const routeNodes = $$('.route');
+const lengths = routeNodes.map((p) => p.getTotalLength());
+const shopperNodes = $$('.shopper');
+function walk(time) {
+  shoppers.forEach((s, i) => {
+    const len = lengths[s.route];
+    const d = (s.offset * len + (time / 1000) * s.speed) % len;
+    const p = routeNodes[s.route].getPointAtLength(d);
+    const q = routeNodes[s.route].getPointAtLength(Math.min(len, d + 2));
+    const turn = (Math.atan2(q.y - p.y, q.x - p.x) * 180) / Math.PI + 5 * Math.sin(time / 170 + i);
+    shopperNodes[i].setAttribute('opacity', Math.max(0, Math.min(1, d / 50, (len - d) / 50)).toFixed(2));
+    shopperNodes[i].setAttribute('transform', `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${turn.toFixed(1)})`);
+  });
 }
-steps.forEach((b, i) => b.addEventListener('click', () => { show(i); setPaused(true); }));
-pause.addEventListener('click', () => setPaused(!paused, true));
-document.addEventListener('visibilitychange', schedule);
-new IntersectionObserver(([e]) => { visible = e.isIntersecting; schedule(); }).observe(stage);
-setPaused(paused);
+walk(0);
+
+/* Fold a parasol back by hand, or let the market show one trader at a time. */
+let held = 0;
+parasols.forEach((p) => {
+  p.addEventListener('click', () => { held = Date.now(); p.classList.toggle('away'); });
+});
+let next = 0;
+function reveal() {
+  if (document.hidden || root.classList.contains('still') || Date.now() - held < 9000) return;
+  parasols.forEach((p, i) => p.classList.toggle('away', i === next));
+  next = (next + 1) % traders.length;
+}
+if (calm) parasols.forEach((p, i) => p.classList.toggle('away', i < 2));
+else setTimeout(() => { reveal(); setInterval(reveal, 3800); }, 2900);
+
+const pause = $('.pause');
+if (calm) pause.remove();
+pause.addEventListener('click', () => {
+  const still = root.classList.toggle('still');
+  pause.setAttribute('aria-label', still ? 'Play animations' : 'Pause animations');
+});
 
 /* A saving group, built from the simple round shapes of the logo. */
 const N = '#050542', G = '#33CC33', A = '#EE8004', O = '#E157C7', HAIR = '#1A1A1A';
@@ -120,29 +184,15 @@ if (!calm) {
   const once = new IntersectionObserver((entries) => entries.forEach(({ isIntersecting, target }) => {
     if (!isIntersecting) return;
     once.unobserve(target);
-    if (target.matches('.art,img')) target.classList.add('play-in');
+    if (target.matches('.art,img,.phone')) target.classList.add('play-in');
     else if (target.matches('.sweep')) target.classList.add('run');
     else count(target);
   }), { threshold: 0.5 });
-  $$('.art,.sweep,[data-count],.frame img').forEach((n) => once.observe(n));
+  $$('.art,.phone,.sweep,[data-count],.frame img').forEach((n) => once.observe(n));
 
-  /* Slow, continuous movement: the ribbon sways like cloth and the contours drift.
+  /* Slow, continuous movement: shoppers cross the market and the contours drift.
      It runs only while on screen, and the pause button stops all of it. */
-  const [gap, strand, panel] = $$('.curve.wide path');
-  const [gapTall, strandTall, panelTall] = $$('.curve.tall path');
-  const ribbon = (time) => {
-    const a = 18 * Math.sin(time / 1700);
-    const b = 11 * Math.sin(time / 1700 + 1.3);
-    gap.setAttribute('d', `M668 -5C${596 + a} 170 ${752 + b} 390 652 605L692 605C${792 + b} 390 ${650 + a} 170 710 -5Z`);
-    strand.setAttribute('d', `M668 -5C${596 + a} 170 ${752 + b} 390 652 605L676 605C${776 + b} 390 ${636 + a} 170 696 -5Z`);
-    panel.setAttribute('d', `M706 -5C${646 + a} 170 ${788 + b} 390 688 605L1005 605L1005 -5Z`);
-    const c = a * 0.7;
-    const d = b * -0.9;
-    gapTall.setAttribute('d', `M-5 26C120 ${-14 + c} 260 ${66 + d} 405 14L405 38C260 ${92 + d} 120 ${16 + c} -5 54Z`);
-    strandTall.setAttribute('d', `M-5 26C120 ${-14 + c} 260 ${66 + d} 405 14L405 26C260 ${80 + d} 120 ${4 + c} -5 42Z`);
-    panelTall.setAttribute('d', `M-5 50C120 ${12 + c} 260 ${88 + d} 405 34L405 105L-5 105Z`);
-  };
-  const scenes = [[stage, ribbon], [contours, (time) => drawContours(time / 5200)]].map(([node, paint]) => {
+  const scenes = [[market, walk], [contours, (time) => drawContours(time / 5200)]].map(([node, paint]) => {
     const scene = { paint, on: false };
     new IntersectionObserver(([e]) => { scene.on = e.isIntersecting; }).observe(node);
     return scene;
