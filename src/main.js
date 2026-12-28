@@ -7,195 +7,172 @@ const $$ = (s) => [...document.querySelectorAll(s)];
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (!calm) document.documentElement.classList.add('anim');
 
-const NS = 'http://www.w3.org/2000/svg';
-const el = (parent, tag, attrs) => {
-  const node = document.createElementNS(NS, tag);
-  for (const k in attrs) node.setAttribute(k, attrs[k]);
-  parent.appendChild(node);
-  return node;
-};
+/* Hero: the photo, brand colour and app screen change together. */
+const hero = $('.hero');
+const stage = $('.stage');
+const steps = $$('.steps button');
+const photos = $$('.photos img');
+const screens = $$('.screen');
+const pause = $('.pause');
+let current = 0;
+let paused = calm;
+let visible = true;
+let timer;
 
-/* Organic contour lines, as on the brand's shirt. They trace once on load. */
-function topo(svg, color, cx, cy) {
-  svg.innerHTML = '';
-  const { clientWidth: w, clientHeight: h } = svg;
-  for (let i = 1; i <= 16; i++) {
-    let d = '';
-    for (let a = 0; a <= 90; a++) {
-      const t = (a / 90) * Math.PI * 2;
-      const r = i * 52 * (1 + 0.13 * Math.sin(3 * t + i * 0.35) + 0.07 * Math.sin(5 * t - i * 0.5));
-      d += (a ? 'L' : 'M') + (w * cx + r * Math.cos(t) * 1.25).toFixed(1) + ' ' + (h * cy + r * Math.sin(t) * 0.8).toFixed(1);
-    }
-    el(svg, 'path', { d, stroke: color, pathLength: 1 }).style.setProperty('--i', i);
-  }
+function show(i) {
+  current = i;
+  stage.dataset.step = i;
+  steps.forEach((b, n) => b.setAttribute('aria-pressed', n === i));
+  photos.forEach((p, n) => p.classList.toggle('on', n === i));
+  screens.forEach((s, n) => s.classList.toggle('on', n === i));
 }
-const lines = () => {
-  topo($('#topo1'), '#f0eef7', 0.93, 0.12);
-  topo($('#topo2'), '#17175c', 0.82, 0.55);
-};
-lines();
-$$('.topo').forEach((s) => {
-  s.classList.add('draw');
-  setTimeout(() => s.classList.remove('draw'), 4200);
-});
-addEventListener('resize', lines);
-
-/* The circle: 12 members, each a segment that fills as the group repays. */
-const ring = $('#ring');
-const range = $('#step');
-const N = 12;
-const pace = [9, 11, 10, 13, 8, 12, 10, 13, 11, 9, 12, 13];
-const pt = (r, a) => [220 + r * Math.cos(a), 220 + r * Math.sin(a)];
-const segments = [];
-const dots = [];
-for (let i = 0; i < N; i++) {
-  const a = (i / N) * Math.PI * 2 - Math.PI / 2 + 0.03;
-  const b = ((i + 1) / N) * Math.PI * 2 - Math.PI / 2 - 0.03;
-  const [x1, y1] = pt(170, a), [x2, y2] = pt(170, b), [x3, y3] = pt(128, b), [x4, y4] = pt(128, a);
-  const seg = el(ring, 'path', { class: 'm', d: `M${x1} ${y1}A170 170 0 0 1 ${x2} ${y2}L${x3} ${y3}A128 128 0 0 0 ${x4} ${y4}Z` });
-  seg.style.setProperty('--i', i);
-  segments.push(seg);
-  const [x, y] = pt(198, (a + b) / 2);
-  dots.push(el(ring, 'circle', { class: 'm', cx: x, cy: y, r: 10 }));
-}
-const big = el(ring, 'text', { x: 220, y: 226, 'font-size': 56, 'font-weight': 600 });
-el(ring, 'text', { x: 220, y: 260, 'font-size': 18 }).textContent = 'repaid by the group';
-
-function draw() {
-  const step = +range.value;
-  let sum = 0;
-  pace.forEach((p, i) => {
-    const f = Math.min(1, step / p);
-    sum += f;
-    segments[i].setAttribute('fill', f >= 1 ? '#33CC33' : f > 0.5 ? '#1f8f4b' : f > 0 ? '#1c4a5c' : '#1b1b62');
-    dots[i].setAttribute('fill', f >= 1 ? '#EE8004' : '#34346f');
-  });
-  big.textContent = Math.round((sum / N) * 100) + '%';
-}
-
-/* Each payment travels from a member towards the centre. */
-function coins(step) {
-  for (let j = 0; j < 4; j++) {
-    const i = (step * 5 + j * 3) % N;
-    if (step > pace[i]) continue;
-    const a = ((i + 0.5) / N) * Math.PI * 2 - Math.PI / 2;
-    const [cx, cy] = pt(150, a);
-    const coin = el(ring, 'circle', { cx, cy, r: 5, fill: '#fff' });
-    coin.animate(
-      [{ transform: 'translate(0,0)', opacity: 1 }, { transform: `translate(${-Math.cos(a) * 55}px,${-Math.sin(a) * 55}px)`, opacity: 0 }],
-      { duration: 600, delay: j * 70, easing: 'ease-in', fill: 'both' },
-    ).onfinish = () => coin.remove();
-  }
-}
-
-const play = $('.play');
-let playing = !calm, seen = false, started = false, timer;
-const label = () => (play.textContent = playing ? 'Pause' : 'Play');
-function tick() {
+function schedule() {
   clearTimeout(timer);
-  if (!playing || !seen || document.hidden) return;
-  let step = +range.value;
-  let wait = 520;
-  if (step < 13) {
-    range.value = ++step;
-    draw();
-    coins(step);
-    if (step === 13) { ring.classList.add('full'); wait = 2200; }
-  } else {
-    ring.classList.remove('full');
-    range.value = 0;
-    draw();
-    wait = 900;
-  }
-  timer = setTimeout(tick, wait);
+  const run = !paused && visible && !document.hidden;
+  hero.classList.remove('playing');
+  if (!run) return;
+  void hero.offsetWidth; // restart the progress bar
+  hero.classList.add('playing');
+  timer = setTimeout(() => { show((current + 1) % steps.length); schedule(); }, 6000);
 }
-play.addEventListener('click', () => { playing = !playing; label(); tick(); });
-range.addEventListener('input', () => { playing = false; label(); clearTimeout(timer); draw(); });
-document.addEventListener('visibilitychange', tick);
-label();
-draw();
-new IntersectionObserver(([e]) => {
-  seen = e.isIntersecting;
-  if (seen && !started && !calm) {
-    started = true;
-    range.value = 0;
-    draw();
-    timer = setTimeout(tick, 2400);
-  } else tick();
-}, { threshold: 0.35 }).observe($('.circle'));
+function setPaused(value, everything = false) {
+  paused = value;
+  if (everything) document.documentElement.classList.toggle('still', value);
+  hero.classList.toggle('paused', paused);
+  pause.setAttribute('aria-label', paused ? 'Play animations' : 'Pause animations');
+  schedule();
+}
+steps.forEach((b, i) => b.addEventListener('click', () => { show(i); setPaused(true); }));
+pause.addEventListener('click', () => setPaused(!paused, true));
+document.addEventListener('visibilitychange', schedule);
+new IntersectionObserver(([e]) => { visible = e.isIntersecting; schedule(); }).observe(stage);
+setPaused(paused);
 
-/* Reveal on scroll, with the figures counting up. */
+/* A saving group, built from the simple round shapes of the logo. */
+const N = '#050542', G = '#33CC33', A = '#EE8004', O = '#E157C7', HAIR = '#1A1A1A';
+const group = [
+  { cloth: A, skin: '#6b3f22', hair: 'wrap', wrap: N, trim: N },
+  { cloth: N, skin: '#8a5532', hair: 'afro', trim: O },
+  { cloth: G, skin: '#53301b', hair: 'short', trim: N },
+  { cloth: O, skin: '#7a4a2a', hair: 'wrap', wrap: G, trim: N },
+  { cloth: A, skin: '#5e3820', hair: 'afro', trim: G },
+  { cloth: N, skin: '#8a5532', hair: 'wrap', wrap: O, trim: A },
+];
+const hairBack = { afro: (x, y) => `<circle fill="${HAIR}" cx="${x}" cy="${y + 50}" r="47"/>`, wrap: () => '', short: () => '' };
+const hairFront = {
+  afro: (x, y) => `<path fill="${HAIR}" d="M${x - 33} ${y + 56}C${x - 34} ${y + 14} ${x + 34} ${y + 14} ${x + 33} ${y + 56}C${x + 26} ${y + 40} ${x - 26} ${y + 40} ${x - 33} ${y + 56}Z"/>`,
+  short: (x, y) => `<path fill="${HAIR}" d="M${x - 33} ${y + 56}C${x - 34} ${y + 14} ${x + 34} ${y + 14} ${x + 33} ${y + 56}C${x + 26} ${y + 40} ${x - 26} ${y + 40} ${x - 33} ${y + 56}Z"/>`,
+  wrap: (x, y, c) => `<ellipse fill="${c}" cx="${x + 14}" cy="${y + 6}" rx="21" ry="17" transform="rotate(24 ${x + 14} ${y + 6})"/><path fill="${c}" d="M${x - 36} ${y + 58}C${x - 44} ${y - 4} ${x + 44} ${y - 4} ${x + 36} ${y + 58}C${x + 14} ${y + 36} ${x - 14} ${y + 36} ${x - 36} ${y + 58}Z"/>`,
+};
+const person = (p, i) => {
+  const x = 60 + i * 97;
+  const y = i % 2 ? 14 : 36;
+  const beads = [-24, -12, 0, 12, 24].map((d) => `<circle fill="${p.trim}" cx="${x + d}" cy="${y + 126 - (d * d) / 48}" r="5"/>`).join('');
+  return `<g class="person" style="--n:${i}"><g class="sway">${hairBack[p.hair](x, y)}
+    <path fill="${p.cloth}" stroke="#FFF6EA" stroke-width="4" d="M${x - 58} 290V${y + 172}C${x - 58} ${y + 80} ${x + 58} ${y + 80} ${x + 58} ${y + 172}V290Z"/>
+    <path fill="${p.skin}" d="M${x - 12} ${y + 80}h24v22a12 12 0 0 1-24 0z"/>${beads}
+    <circle fill="${p.skin}" cx="${x}" cy="${y + 62}" r="33"/>${hairFront[p.hair](x, y, p.wrap)}
+    ${p.hair === 'short' ? '' : `<circle fill="${A === p.cloth ? G : A}" cx="${x - 33}" cy="${y + 78}" r="5"/><circle fill="${A === p.cloth ? G : A}" cx="${x + 33}" cy="${y + 78}" r="5"/>`}</g></g>`;
+};
+$('#people').innerHTML = `<svg viewBox="-5 -4 610 244" preserveAspectRatio="xMidYMax meet">${group.map(person).join('')}</svg>`;
+
+/* Group score dial. */
+let ticks = '';
+for (let i = 0; i <= 30; i++) {
+  const a = Math.PI + (i / 30) * Math.PI;
+  const p = (r) => `${(200 + r * Math.cos(a)).toFixed(1)} ${(190 + r * Math.sin(a)).toFixed(1)}`;
+  ticks += `<path class="${i < 25 ? 'tick' : ''}" style="--n:${i}" d="M${p(132)}L${p(172)}" stroke="${i < 25 ? '#E157C7' : '#f0bfe5'}" stroke-width="8" stroke-linecap="round"/>`;
+}
+$('#dial').innerHTML = `<svg viewBox="0 0 400 205">${ticks}<g fill="#050542"><circle cx="200" cy="112" r="21"/><circle cx="150" cy="128" r="16"/><circle cx="250" cy="128" r="16"/><path d="M160 192c0-66 80-66 80 0zM118 192c0-52 40-54 50-32-10 8-14 20-14 32zM282 192c0-52-40-54-50-32 10 8 14 20 14 32z"/></g></svg>`;
+
+/* Contour lines, as on the brand's shirt. */
+const contours = $('.contours');
+function drawContours(phase = 0) {
+  const { clientWidth: w, clientHeight: h } = contours;
+  let out = '';
+  for (let i = 1; i <= 9; i++) {
+    let d = '';
+    for (let a = 0; a <= 120; a++) {
+      const t = (a / 120) * Math.PI * 2;
+      const r = i * 58 * (1 + 0.13 * Math.sin(3 * t + i * 0.35 + phase) + 0.07 * Math.sin(5 * t - i * 0.5 - phase * 1.4));
+      d += `${a ? 'L' : 'M'}${(w * 0.93 + r * Math.cos(t) * 1.3).toFixed(1)} ${(h * 0.2 + r * Math.sin(t) * 0.8).toFixed(1)}`;
+    }
+    out += `<path d="${d}"/>`;
+  }
+  contours.innerHTML = out;
+}
+drawContours();
+addEventListener('resize', () => drawContours());
+
+/* Things that happen once, when they come into view. Text is never hidden. */
 function count(node) {
   const full = node.textContent;
-  const m = full.match(/^(\+?)([\d,]+)(.*)$/);
-  if (!m) return;
-  const to = +m[2].replaceAll(',', '');
-  const t0 = performance.now();
-  (function step(t) {
-    const k = Math.max(0, Math.min(1, (t - t0) / 1200));
-    node.textContent = k < 1 ? m[1] + Math.round(to * (1 - (1 - k) ** 3)).toLocaleString('en-US') + m[3] : full;
+  const [, before, digits, after] = full.match(/^(\D*)([\d,]+)(.*)$/);
+  const to = +digits.replaceAll(',', '');
+  const start = performance.now();
+  (function step(now) {
+    const k = Math.max(0, Math.min(1, (now - start) / 1300));
+    node.textContent = k < 1 ? before + Math.round(to * (1 - (1 - k) ** 3)).toLocaleString('en-US') + after : full;
     if (k < 1) requestAnimationFrame(step);
-  })(t0);
+  })(start);
 }
 if (!calm) {
-  const reveal = $$('figure.band figcaption,#how .two>div,.app .intro>*,.phones figure,.stats>div,.quotes article,.photos img,.story>*,#team h2,.team>div,.end .box');
-  const once = new IntersectionObserver((entries) => entries.forEach((e) => {
-    if (!e.isIntersecting) return;
-    e.target.classList.add('in');
-    once.unobserve(e.target);
-    if (e.target.matches('.stats>div')) count(e.target.querySelector('.num'));
-  }), { threshold: 0.2 });
-  reveal.forEach((node) => {
-    node.classList.add('r');
-    node.style.setProperty('--d', [...node.parentNode.children].indexOf(node) % 4);
-    once.observe(node);
+  const once = new IntersectionObserver((entries) => entries.forEach(({ isIntersecting, target }) => {
+    if (!isIntersecting) return;
+    once.unobserve(target);
+    if (target.matches('.art,img')) target.classList.add('play-in');
+    else if (target.matches('.sweep')) target.classList.add('run');
+    else count(target);
+  }), { threshold: 0.5 });
+  $$('.art,.sweep,[data-count],.frame img').forEach((n) => once.observe(n));
+
+  /* Slow, continuous movement: the ribbon sways like cloth and the contours drift.
+     It runs only while on screen, and the pause button stops all of it. */
+  const [gap, strand, panel] = $$('.curve.wide path');
+  const [gapTall, strandTall, panelTall] = $$('.curve.tall path');
+  const ribbon = (time) => {
+    const a = 18 * Math.sin(time / 1700);
+    const b = 11 * Math.sin(time / 1700 + 1.3);
+    gap.setAttribute('d', `M668 -5C${596 + a} 170 ${752 + b} 390 652 605L692 605C${792 + b} 390 ${650 + a} 170 710 -5Z`);
+    strand.setAttribute('d', `M668 -5C${596 + a} 170 ${752 + b} 390 652 605L676 605C${776 + b} 390 ${636 + a} 170 696 -5Z`);
+    panel.setAttribute('d', `M706 -5C${646 + a} 170 ${788 + b} 390 688 605L1005 605L1005 -5Z`);
+    const c = a * 0.7;
+    const d = b * -0.9;
+    gapTall.setAttribute('d', `M-5 26C120 ${-14 + c} 260 ${66 + d} 405 14L405 38C260 ${92 + d} 120 ${16 + c} -5 54Z`);
+    strandTall.setAttribute('d', `M-5 26C120 ${-14 + c} 260 ${66 + d} 405 14L405 26C260 ${80 + d} 120 ${4 + c} -5 42Z`);
+    panelTall.setAttribute('d', `M-5 50C120 ${12 + c} 260 ${88 + d} 405 34L405 105L-5 105Z`);
+  };
+  const scenes = [[stage, ribbon], [contours, (time) => drawContours(time / 5200)]].map(([node, paint]) => {
+    const scene = { paint, on: false };
+    new IntersectionObserver(([e]) => { scene.on = e.isIntersecting; }).observe(node);
+    return scene;
+  });
+  let clock = 0;
+  let last = 0;
+  requestAnimationFrame(function frame(now) {
+    const delta = now - last;
+    if (delta > 30) {
+      last = now;
+      if (!document.documentElement.classList.contains('still')) {
+        clock += Math.min(delta, 60);
+        scenes.forEach((s) => s.on && s.paint(clock));
+      }
+    }
+    requestAnimationFrame(frame);
+  });
+
+  /* The message and repayment tiles replay while they are on screen. */
+  $$('.sms,.early').forEach((art) => {
+    let replay;
+    new IntersectionObserver(([e]) => {
+      clearInterval(replay);
+      if (!e.isIntersecting) return;
+      replay = setInterval(() => {
+        if (document.hidden || document.documentElement.classList.contains('still')) return;
+        art.classList.remove('play-in');
+        void art.offsetWidth;
+        art.classList.add('play-in');
+      }, 8000);
+    }, { threshold: 0.5 }).observe(art);
   });
 }
-
-/* Scroll-linked: the rail beside the steps, the photo and the phones. */
-const list = $('ol');
-const steps = $$('ol li');
-const rail = document.createElement('li');
-rail.className = 'rail';
-rail.setAttribute('aria-hidden', 'true');
-rail.style.cssText = 'display:block;padding:0;border:0;opacity:1';
-rail.innerHTML = '<i></i>';
-list.append(rail);
-const photo = $('figure.band img');
-const phones = $$('.phones img');
-let queued = false;
-function onScroll() {
-  queued = false;
-  const h = innerHeight;
-  const first = steps[0].getBoundingClientRect();
-  const last = steps.at(-1).getBoundingClientRect();
-  rail.style.height = last.top - first.top + 'px';
-  rail.style.setProperty('--p', Math.max(0, Math.min(1, (h * 0.65 - first.top - 43) / (last.top - first.top))));
-  steps.forEach((s) => s.classList.toggle('on', s.getBoundingClientRect().top < h * 0.68));
-  if (calm) return;
-  const f = photo.getBoundingClientRect();
-  if (f.bottom > 0 && f.top < h) photo.style.objectPosition = `50% ${20 + (60 * (h - f.top)) / (h + f.height)}%`;
-  const box = $('.phones').getBoundingClientRect();
-  const k = Math.max(-1, Math.min(1, (box.top + box.height / 2 - h / 2) / h));
-  phones.forEach((p, i) => (p.style.transform = innerWidth > 900 ? `translateY(${k * [30, 70, 45][i]}px)` : ''));
-}
-addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(onScroll); } }, { passive: true });
-addEventListener('resize', onScroll);
-onScroll();
-
-/* Logo strip: the list is written once here and doubled for a seamless loop. */
-const logos = [
-  ['logo-dartmouth.webp', 'Dartmouth', 'tall'], ['logo-uon.webp', 'University of Nairobi', 'tall'],
-  ['logo-trivelta.webp', 'Trivelta'], ['logo-rebet.svg', 'ReBet'], ['logo-somtel.webp', 'Somtel', 'tall'],
-  ['logo-later.svg', 'Later'], ['logo-plymouth-rock.svg', 'Plymouth Rock Assurance'],
-];
-const row = (hidden) => `<ul${hidden ? ' aria-hidden="true"' : ''}>${logos
-  .map(([file, name, cls = '']) => `<li><img class="${cls}" src="/assets/${file}" alt="${hidden ? '' : name}"></li>`)
-  .join('')}</ul>`;
-$('.track').innerHTML = row(false) + row(true);
-const toggle = $('.toggle');
-toggle.addEventListener('click', () => {
-  const paused = $('.logos').classList.toggle('paused');
-  toggle.setAttribute('aria-pressed', paused);
-  toggle.textContent = paused ? 'Play' : 'Pause';
-});

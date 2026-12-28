@@ -21,112 +21,189 @@
 <script type="module" src="/src/main.js"></script>
 </head>
 <body>
-<header><div class="wrap">
-  <a href="#top" aria-label="SoraCredit home"><img src="/assets/soracredit-logo-520.webp" alt="SoraCredit" width="520" height="100" style="width:auto"></a>
-  <nav><a href="#how">How it works</a><a href="#app">The app</a><a href="#traction">Traction</a><a href="#team">Team</a></nav>
-  <a class="btn" href="#contact">Contact the founder</a>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+  <a class="logo" href="#top" aria-label="SoraCredit home"><img src="/assets/soracredit-logo-520.webp" alt="SoraCredit" width="520" height="100"></a>
+  <nav aria-label="Main"><a href="#benefits">Why SoraCredit</a><a href="#traction">Traction</a><a href="#story">Our story</a><a href="#team">Team</a></nav>
+  <a class="btn btn-navy" href="#contact">Contact the founder</a>
 </div></header>
 
-<main id="top">
-<div class="hero">
-  <svg class="topo" id="topo1" aria-hidden="true"></svg>
-  <div class="wrap">
-    <p class="eyebrow">Loans for Africa’s saving groups</p>
-    <h1><span class="w" style="--i:0">Apply</span> <span class="w" style="--i:1">and</span> <span class="w" style="--i:2">get</span><br><span class="soft"><span class="w" style="--i:3">a</span> <span class="w" style="--i:4">business</span> <span class="w" style="--i:5">loan.</span></span></h1>
-    <p class="lead">Easy-to-access loans for saving groups. We vet and credit score their groups using proprietary technology. Simple to apply, with money in hours.</p>
-    <div class="cta"><a class="btn g" href="#contact">Contact the founder</a><a class="btn o" href="#traction">See traction</a></div>
-
-    <div class="circle">
-      <svg class="ring" id="ring" viewBox="0 0 440 440" role="img" aria-label="Members of a saving group repaying together, shown as a circle"></svg>
-      <div>
-        <h2>For the businesses that keep Africa’s markets running.</h2>
-        <div class="weekrow"><label for="step">Watch the group repay</label></div>
-        <input type="range" id="step" min="0" max="13" value="8">
-        <div class="playrow"><button class="play" type="button"></button></div>
-        <p class="fine">Illustration of a group of 12 members.</p>
-      </div>
+<main id="main">
+<section class="hero wrap" id="top">
+  <div class="hero-text">
+    <h1>Loans for the businesses that keep Africa’s markets running.</h1>
+    <div>
+      <p>SoraCredit lends to saving groups. Applying is simple, there is no deposit, and the money arrives in hours.</p>
+      <div class="actions"><a class="btn btn-green" href="#contact">Contact the founder</a><a class="btn btn-line" href="#traction">See our traction</a></div>
     </div>
   </div>
-</div>
 
-<figure class="band">
-  <img src="/assets/market-women-1600.webp" alt="Businesses selling fresh produce at a market">
-  <figcaption><div class="wrap"><strong>Pamoja Tujenge</strong><span>Let's build together.</span></div></figcaption>
-</figure>
-
-<section id="how"><div class="wrap two">
-  <div>
-    <h2>Easy from <span class="soft">the first tap.</span></h2>
-    <p class="rates"><strong>Low rates.</strong> No deposit.</p>
+  <div class="stage" data-step="0">
+    <div class="photos">
+      <img class="on" src="/assets/reel-market-stall.webp" alt="A trader smiling behind her fruit and vegetable stall" width="1280" height="720" style="object-position:62% 50%">
+      <img src="/assets/reel-fruit-seller.webp" alt="A fruit seller arranging oranges" width="1280" height="720" style="object-position:0 50%">
+      <img src="/assets/reel-rice-sellers.webp" alt="Two women measuring out grain at a market" width="1280" height="720" style="object-position:18% 50%">
+    </div>
+    <svg class="curve wide" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true">
+      <path class="gap" d="M668 -5C596 170 752 390 652 605L692 605C792 390 650 170 710 -5Z"/>
+      <path class="strand" d="M668 -5C596 170 752 390 652 605L676 605C776 390 636 170 696 -5Z"/>
+      <path class="panel" d="M706 -5C646 170 788 390 688 605L1005 605L1005 -5Z"/>
+    </svg>
+    <svg class="curve tall" viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true">
+      <path class="gap" d="M-5 26C120 -14 260 66 405 14L405 38C260 92 120 16 -5 54Z"/>
+      <path class="strand" d="M-5 26C120 -14 260 66 405 14L405 26C260 80 120 4 -5 42Z"/>
+      <path class="panel" d="M-5 50C120 12 260 88 405 34L405 105L-5 105Z"/>
+    </svg>
+    <div class="phone" aria-live="off">
+      <div class="screen on"><img src="/assets/app-welcome.webp" alt="App welcome screen: Borrow smart, grow together" width="540" height="1138"></div>
+      <div class="screen ui" role="img" aria-label="App home screen showing your share of the loan, what you have paid and your payment history">
+        <p class="ui-title">Your share</p>
+        <div class="ui-card">
+          <span class="ui-dim">Your loan</span><strong class="ui-big">KES 11,000</strong>
+          <span class="ui-bar"><i style="--to:100%"></i></span>
+          <span class="ui-row"><span>Paid <b>KES 11,577</b></span><b>100%</b></span>
+        </div>
+        <span class="ui-btn">Lipa your share</span>
+        <div class="ui-card">
+          <span class="ui-dim">Your history</span>
+          <span class="ui-row ui-line"><span>You paid</span><em>KES 2,177</em></span>
+          <span class="ui-row ui-line"><span>You paid</span><em>KES 200</em></span>
+          <span class="ui-row ui-line"><span>You paid</span><em>KES 200</em></span>
+        </div>
+        <span class="ui-nav"><b>Home</b><span>Chama</span><span>Profile</span></span>
+      </div>
+      <div class="screen ui" role="img" aria-label="App screen showing the group's loan and each member's repayments">
+        <p class="ui-title">Chama loan progress</p>
+        <div class="ui-card">
+          <span class="ui-dim">Total chama loan</span><strong class="ui-big">KES 60,000</strong>
+          <span class="ui-bar"><i style="--to:47%"></i></span>
+          <span class="ui-row"><span>Paid <b>47%</b></span><b>On plan</b></span>
+        </div>
+        <div class="ui-card">
+          <span class="ui-dim">Participating members</span>
+          <span class="ui-member"><span>You</span><span class="ui-bar"><i style="--to:100%"></i></span></span>
+          <span class="ui-member"><span>Member 2</span><span class="ui-bar"><i style="--to:66%"></i></span></span>
+          <span class="ui-member"><span>Member 3</span><span class="ui-bar"><i style="--to:57%"></i></span></span>
+          <span class="ui-member"><span>Member 4</span><span class="ui-bar"><i style="--to:38%"></i></span></span>
+          <span class="ui-member"><span>Member 5</span><span class="ui-bar"><i style="--to:33%"></i></span></span>
+        </div>
+        <span class="ui-nav"><span>Home</span><b>Chama</b><span>Profile</span></span>
+      </div>
+    </div>
+    <button class="pause" type="button" aria-label="Pause the slideshow"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M8 6v12M16 6v12"/><path class="i-play" d="M9 6l9 6-9 6z"/></svg></button>
   </div>
-  <ol>
-    <li style="--c:var(--amber)"><span></span><div><h3>Loans for saving groups</h3><p>Easy access to credit, together.</p></div></li>
-    <li style="--c:var(--green)"><span></span><div><h3>Credit score groups</h3><p>Using proprietary technology.</p></div></li>
-    <li style="--c:var(--orchid)"><span></span><div><h3>Money in hours</h3><p>A simple application, without branch visits.</p></div></li>
-    <li style="--c:var(--amber)"><span></span><div><h3>Early payments, rewarded</h3><p>We reward those who pay early.</p></div></li>
-  </ol>
-</div></section>
 
-<section class="app" id="app">
-  <svg class="topo" id="topo2" aria-hidden="true"></svg>
+  <div class="steps">
+    <button type="button" aria-pressed="true"><i></i><strong>Get started in minutes</strong><span>A simple application, without branch visits.</span></button>
+    <button type="button" aria-pressed="false"><i></i><strong>Track and repay your share</strong><span>See your loan, what you have paid and every payment.</span></button>
+    <button type="button" aria-pressed="false"><i></i><strong>See your chama’s progress</strong><span>Every member’s repayments in one place.</span></button>
+  </div>
+</section>
+
+<section class="benefits wrap" id="benefits">
   <div class="intro">
-    <h2>Easy access,<br>from your phone.</h2>
-    <ul><li>Receive loans through M-Pesa</li><li>Keep up to date with SMS updates</li></ul>
+    <h2><span class="sweep">Easy access to credit, together.</span></h2>
+    <p>Low rates, no deposit, and a loan your whole group can follow from a phone.</p>
   </div>
-  <div class="wrap phones">
-    <figure><img src="/assets/app-welcome.webp" alt="App welcome screen"><figcaption>Get started in minutes</figcaption></figure>
-    <figure><img src="/assets/app-share.webp" alt="App screen showing a member's share of the loan, progress and payment history"><figcaption>Track and repay your share</figcaption></figure>
-    <figure><img src="/assets/app-chama.webp" alt="App screen showing the group total and each member's repayments"><figcaption>See your chama's progress</figcaption></figure>
+  <div class="tiles">
+    <article class="tile t-group">
+      <div class="art" id="people" aria-hidden="true"></div>
+      <h3>Loans for saving groups</h3>
+      <p>Your group applies together, and each member borrows a share.</p>
+    </article>
+    <article class="tile t-money">
+      <div class="art sms" aria-hidden="true">
+        <span class="from">SoraCredit</span>
+        <span class="bubble">Your loan is approved.</span>
+        <span class="bubble">The money has been sent to your M-Pesa.</span>
+      </div>
+      <h3>Money in hours</h3>
+      <p>Receive your loan through M-Pesa and keep up to date by SMS.</p>
+    </article>
+    <article class="tile t-score">
+      <div class="art" id="dial" aria-hidden="true"></div>
+      <h3>A credit score for your group</h3>
+      <p>We vet and score each group with our own technology.</p>
+    </article>
+    <article class="tile t-early">
+      <div class="art early" aria-hidden="true">
+        <span class="days"><i></i><i></i><i></i><i></i><i></i><i class="due"></i></span>
+        <span class="legend"><span>Paid early</span><span>Due date</span></span>
+      </div>
+      <h3>Early payments, rewarded</h3>
+      <p>Groups that pay ahead of time get rewarded for it.</p>
+    </article>
   </div>
 </section>
 
-<section id="traction"><div class="wrap">
-  <h2>Traction</h2>
-  <div class="stats">
-    <div style="--c:var(--green)"><span class="num">+1,967%</span><p>member growth in 2 months</p></div>
-    <div style="--c:var(--amber)"><span class="num">310+</span><p>users</p></div>
-    <div style="--c:var(--orchid)"><span class="num">0%</span><p>defaults</p></div>
+<section class="traction" id="traction">
+  <svg class="contours" aria-hidden="true"></svg>
+  <div class="wrap">
+    <h2>Our traction so far</h2>
+    <dl>
+      <div style="--c:var(--green)"><dt>member growth in 2 months</dt><dd data-count>+1,967%</dd></div>
+      <div style="--c:var(--amber)"><dt>users</dt><dd data-count>310+</dd></div>
+      <div style="--c:var(--orchid)"><dt>defaults</dt><dd>0%</dd></div>
+    </dl>
   </div>
-  <div class="quotes">
-    <article><blockquote>“I plan to grow my loan with SoraCredit to KES 100,000, working towards eventually building a house.”</blockquote><p>Omondi Otieno</p></article>
-    <article><blockquote>“SoraCredit’s loans are cheaper and friendlier. As members, we feel cared for and supported, so our hard work can bring us real benefits.”</blockquote><p>Eunice Manano</p></article>
-  </div>
-  <div class="photos">
-    <img src="/assets/vegetable-business-800.webp" alt="A vegetable seller at her market stall" loading="lazy">
-    <img src="/assets/reel-fruit-seller-800.webp" alt="A fruit seller at a market" loading="lazy">
-  </div>
-</div></section>
-
-<section style="padding-top:0"><div class="wrap story">
-  <h2>The founder story</h2>
-  <p>I grew up watching saving groups build family homes and pay school fees, one contribution at a time. SoraCredit exists to give those groups the fair, fast credit they’ve always deserved.</p>
-</div></section>
-
-<section id="team" style="padding-top:0"><div class="wrap">
-  <h2>Team</h2>
-  <div class="team">
-    <div><img src="/assets/justine-moturi-160.webp" alt="" width="160" height="160"><h3>Justine Moturi</h3><p><strong>Co-founder &amp; CEO.</strong> Former Lead Product Manager at Trivelta, experience building payment infrastructure handling $500M a year for 3 million users. Dartmouth College BA in Economics.</p></div>
-    <div><img src="/assets/wema-goodness-160.webp" alt="" width="160" height="160"><h3>Wema Goodness</h3><p><strong>Co-founder &amp; CTO.</strong> Full-stack engineer with 3+ years of experience building secure, scalable web and mobile applications. University of Nairobi graduate and CTO at Lilbel Solutions.</p></div>
-    <div><img src="/assets/yu-lin-160.webp" alt="" width="160" height="160"><h3>Yu Lin</h3><p><strong>Co-founder &amp; COO.</strong> Startup founder and senior backend engineer with 8+ years building production SaaS and distributed systems, including a real-time platform processing $6M+ in monthly transaction volume. M.S. in Computer Science from Northeastern University.</p></div>
-    <div><img src="/assets/gladys-nyabonyi-160.webp" alt="" width="160" height="160"><h3>Gladys Nyabonyi</h3><p><strong>Co-founder &amp; CMO.</strong> Business owner and saving group (chama) member. Kenya-based market expert.</p></div>
-  </div>
-</div></section>
-
-<div class="end" id="contact"><div class="wrap"><div class="box">
-  <h2>Talk to the founder.</h2>
-  <p><a class="contact-mail" href="mailto:admin@jgyholdings.com">admin@jgyholdings.com</a></p>
-  <a class="btn" href="mailto:admin@jgyholdings.com?subject=SoraCredit%20enquiry">Email us</a>
-  <img src="/assets/soracredit-mark.png" alt="">
-</div></div></div>
-
-<section class="logos" aria-labelledby="logos-h">
-  <div class="wrap"><h2 id="logos-h">Where we’ve worked and studied</h2><button type="button" class="toggle" aria-pressed="false">Pause</button></div>
-  <div class="track"></div>
 </section>
+
+<section class="voices wrap" id="voices">
+  <div class="frame"><img src="/assets/vegetable-business-1600.webp" srcset="/assets/vegetable-business-800.webp 800w, /assets/vegetable-business-1600.webp 1600w" sizes="(min-width:900px) 45vw, 100vw" alt="A vegetable seller at her market stall" width="1600" height="1142" loading="lazy"></div>
+  <div>
+    <h2><span class="sweep">What our members say</span></h2>
+    <figure><blockquote>“I plan to grow my loan with SoraCredit to KES 100,000, working towards eventually building a house.”</blockquote><figcaption>Omondi Otieno</figcaption></figure>
+    <figure><blockquote>“SoraCredit’s loans are cheaper and friendlier. As members, we feel cared for and supported, so our hard work can bring us real benefits.”</blockquote><figcaption>Eunice Manano</figcaption></figure>
+  </div>
+</section>
+
+<section class="story" id="story"><div class="wrap">
+  <div>
+    <h2>The founder’s story</h2>
+    <p class="big">I grew up watching saving groups build family homes and pay school fees, one contribution at a time.</p>
+    <p class="big">SoraCredit exists to give those groups the fair, fast credit they’ve always deserved.</p>
+  </div>
+  <div class="frame"><img src="/assets/market-women-1600.webp" srcset="/assets/market-women-800.webp 800w, /assets/market-women-1600.webp 1600w" sizes="(min-width:900px) 45vw, 100vw" alt="Traders sitting among tomatoes, potatoes and greens at a market" width="1600" height="1067" loading="lazy"></div>
+</div></section>
+
+<section class="team wrap" id="team">
+  <h2><span class="sweep">The team</span></h2>
+  <ul class="people">
+    <li><img src="/assets/justine-moturi-160.webp" alt="" width="160" height="160"><div><h3>Justine Moturi</h3><p class="role">Co-founder and CEO</p><p>Former Lead Product Manager at Trivelta, with experience building payment infrastructure handling $500M a year for 3 million users. BA in Economics, Dartmouth College.</p></div></li>
+    <li><img src="/assets/wema-goodness-160.webp" alt="" width="160" height="160"><div><h3>Wema Goodness</h3><p class="role">Co-founder and CTO</p><p>Full-stack engineer with 3+ years building secure, scalable web and mobile apps. CTO at Lilbel Solutions and a University of Nairobi graduate.</p></div></li>
+    <li><img src="/assets/yu-lin-160.webp" alt="" width="160" height="160"><div><h3>Yu Lin</h3><p class="role">Co-founder and COO</p><p>Startup founder and senior backend engineer with 8+ years in SaaS and distributed systems, including a real-time platform processing $6M+ a month. MS in Computer Science, Northeastern University.</p></div></li>
+    <li><img src="/assets/gladys-nyabonyi-160.webp" alt="" width="160" height="160"><div><h3>Gladys Nyabonyi</h3><p class="role">Co-founder and CMO</p><p>Business owner, saving group (chama) member and expert in the Kenyan market.</p></div></li>
+  </ul>
+  <h3 class="logos-title">Where we’ve worked and studied</h3>
+  <ul class="logos">
+    <li><img src="/assets/logo-dartmouth.webp" alt="Dartmouth" style="--h:3.6rem"></li>
+    <li><img src="/assets/logo-uon.webp" alt="University of Nairobi" style="--h:3.4rem"></li>
+    <li><img src="/assets/logo-trivelta.webp" alt="Trivelta" style="--h:1.5rem"></li>
+    <li><img src="/assets/logo-rebet.svg" alt="ReBet" style="--h:1.6rem"></li>
+    <li><img src="/assets/logo-somtel.webp" alt="Somtel" style="--h:3rem"></li>
+    <li><img src="/assets/logo-later.svg" alt="Later" style="--h:2rem"></li>
+    <li><img src="/assets/logo-plymouth-rock.svg" alt="Plymouth Rock Assurance" style="--h:1.9rem"></li>
+  </ul>
+</section>
+
+<section class="contact wrap" id="contact"><div class="contact-box">
+  <svg viewBox="0 0 600 400" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+    <path fill="#EE8004" d="M330 -10C300 60 420 100 610 92L610 -10Z"/>
+    <path fill="#050542" d="M392 410C450 330 372 262 610 236L610 410Z"/>
+    <path fill="#E157C7" d="M452 410C500 350 452 300 610 280L610 410Z"/>
+  </svg>
+  <div>
+    <h2>Talk to the founder</h2>
+    <p>Ask about a loan for your saving group, or about working with SoraCredit.</p>
+    <a class="btn btn-navy" href="mailto:admin@jgyholdings.com?subject=SoraCredit%20enquiry">Email us</a>
+    <a class="mail" href="mailto:admin@jgyholdings.com">admin@jgyholdings.com</a>
+  </div>
+</div></section>
 </main>
 
-<footer><div class="wrap">
-  <img src="/assets/soracredit-logo-white-840.webp" alt="SoraCredit" width="840" height="162" style="width:auto">
+<footer class="site-footer"><div class="wrap">
+  <img src="/assets/soracredit-logo-white-840.webp" alt="SoraCredit" width="840" height="162">
+  <p>Loans for Africa’s saving groups</p>
   <p>© 2026 SoraCredit</p>
 </div></footer>
 </body>
