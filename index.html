@@ -1,636 +1,201 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="preload" as="image" href="assets/soracredit-logo-520.webp"><link rel="preload" as="font" type="font/woff2" href="assets/manrope-latin.woff2" crossorigin><style id="fonts">@font-face{font-family:'Manrope';font-style:normal;font-weight:200 800;font-display:swap;src:url(assets/manrope-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}@font-face{font-family:'Manrope';font-style:normal;font-weight:200 800;font-display:swap;src:url(assets/manrope-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}</style><style id="tw">/*! tailwindcss v4.3.3 | MIT License | https://tailwindcss.com */
-@layer properties{@supports (((-webkit-hyphens:none)) and (not (margin-trim:inline))) or ((-moz-orient:inline) and (not (color:rgb(from red r g b)))){*,:before,:after,::backdrop{--tw-translate-x:0;--tw-translate-y:0;--tw-translate-z:0;--tw-rotate-x:initial;--tw-rotate-y:initial;--tw-rotate-z:initial;--tw-skew-x:initial;--tw-skew-y:initial;--tw-space-y-reverse:0;--tw-space-x-reverse:0;--tw-divide-y-reverse:0;--tw-border-style:solid;--tw-leading:initial;--tw-font-weight:initial;--tw-tracking:initial;--tw-ordinal:initial;--tw-slashed-zero:initial;--tw-numeric-figure:initial;--tw-numeric-spacing:initial;--tw-numeric-fraction:initial;--tw-shadow:0 0 #0000;--tw-shadow-color:initial;--tw-shadow-alpha:100%;--tw-inset-shadow:0 0 #0000;--tw-inset-shadow-color:initial;--tw-inset-shadow-alpha:100%;--tw-ring-color:initial;--tw-ring-shadow:0 0 #0000;--tw-inset-ring-color:initial;--tw-inset-ring-shadow:0 0 #0000;--tw-ring-inset:initial;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-offset-shadow:0 0 #0000;--tw-outline-style:solid;--tw-blur:initial;--tw-brightness:initial;--tw-contrast:initial;--tw-grayscale:initial;--tw-hue-rotate:initial;--tw-invert:initial;--tw-opacity:initial;--tw-saturate:initial;--tw-sepia:initial;--tw-drop-shadow:initial;--tw-drop-shadow-color:initial;--tw-drop-shadow-alpha:100%;--tw-drop-shadow-size:initial;--tw-backdrop-blur:initial;--tw-backdrop-brightness:initial;--tw-backdrop-contrast:initial;--tw-backdrop-grayscale:initial;--tw-backdrop-hue-rotate:initial;--tw-backdrop-invert:initial;--tw-backdrop-opacity:initial;--tw-backdrop-saturate:initial;--tw-backdrop-sepia:initial;--tw-duration:initial;--tw-ease:initial;--tw-content:"";--tw-animation-delay:0s;--tw-animation-direction:normal;--tw-animation-duration:initial;--tw-animation-fill-mode:none;--tw-animation-iteration-count:1;--tw-enter-blur:0;--tw-enter-opacity:1;--tw-enter-rotate:0;--tw-enter-scale:1;--tw-enter-translate-x:0;--tw-enter-translate-y:0;--tw-exit-blur:0;--tw-exit-opacity:1;--tw-exit-rotate:0;--tw-exit-scale:1;--tw-exit-translate-x:0;--tw-exit-translate-y:0}}}@layer theme{:root{--font-sans:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";--font-mono:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;--color-black:#000;--spacing:.25rem;--container-sm:24rem;--container-md:28rem;--container-lg:32rem;--container-xl:36rem;--container-2xl:42rem;--container-4xl:56rem;--container-5xl:64rem;--container-6xl:72rem;--text-xs:.75rem;--text-xs--line-height:calc(1 / .75);--text-sm:.875rem;--text-sm--line-height:calc(1.25 / .875);--text-base:1rem;--text-base--line-height:calc(1.5 / 1);--text-lg:1.125rem;--text-lg--line-height:calc(1.75 / 1.125);--text-xl:1.25rem;--text-xl--line-height:calc(1.75 / 1.25);--text-2xl:1.5rem;--text-2xl--line-height:calc(2 / 1.5);--text-3xl:1.875rem;--text-3xl--line-height:calc(2.25 / 1.875);--text-4xl:2.25rem;--text-4xl--line-height:calc(2.5 / 2.25);--text-5xl:3rem;--text-5xl--line-height:1;--text-6xl:3.75rem;--text-6xl--line-height:1;--text-7xl:4.5rem;--text-7xl--line-height:1;--font-weight-normal:400;--font-weight-medium:500;--font-weight-semibold:600;--font-weight-bold:700;--font-weight-extrabold:800;--tracking-tight:-.025em;--tracking-widest:.1em;--leading-relaxed:1.625;--ease-in-out:cubic-bezier(.4, 0, .2, 1);--animate-pulse:pulse 2s cubic-bezier(.4, 0, .6, 1) infinite;--blur-xl:24px;--aspect-video:16 / 9;--default-transition-duration:.15s;--default-transition-timing-function:cubic-bezier(.4, 0, .2, 1);--default-font-family:var(--font-sans);--default-mono-font-family:var(--font-mono);--color-background:var(--background);--color-foreground:var(--foreground);--color-border:var(--border)}}@layer base{*,:after,:before,::backdrop{box-sizing:border-box;border:0 solid;margin:0;padding:0}::file-selector-button{box-sizing:border-box;border:0 solid;margin:0;padding:0}html{-webkit-text-size-adjust:100%;tab-size:4;line-height:1.5;font-family:var(--default-font-family,-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji");font-feature-settings:var(--default-font-feature-settings,normal);font-variation-settings:var(--default-font-variation-settings,normal);-webkit-tap-highlight-color:transparent}h1,h2,h3{font-size:inherit;font-weight:inherit}a{color:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;text-decoration:inherit}strong{font-weight:bolder}small{font-size:80%}progress{vertical-align:baseline}ul{list-style:none}img,svg{vertical-align:middle;display:block}img{max-width:100%;height:auto}button{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}::file-selector-button{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}::file-selector-button{margin-inline-end:4px}::placeholder{opacity:1}@supports (not ((-webkit-appearance:-apple-pay-button))) or (contain-intrinsic-size:1px){::placeholder{color:currentColor}@supports (color:color-mix(in lab, red, red)){::placeholder{color:color-mix(in oklab, currentcolor 50%, transparent)}}}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-date-and-time-value{min-height:1lh;text-align:inherit}::-webkit-datetime-edit{display:inline-flex}::-webkit-datetime-edit-fields-wrapper{padding:0}::-webkit-datetime-edit{padding-block:0}::-webkit-datetime-edit-year-field{padding-block:0}::-webkit-datetime-edit-month-field{padding-block:0}::-webkit-datetime-edit-day-field{padding-block:0}::-webkit-datetime-edit-hour-field{padding-block:0}::-webkit-datetime-edit-minute-field{padding-block:0}::-webkit-datetime-edit-second-field{padding-block:0}::-webkit-datetime-edit-millisecond-field{padding-block:0}::-webkit-datetime-edit-meridiem-field{padding-block:0}::-webkit-calendar-picker-indicator{line-height:1}button{appearance:button}::file-selector-button{appearance:button}::-webkit-inner-spin-button{height:auto}::-webkit-outer-spin-button{height:auto}*{border-color:var(--color-border)}body{background-color:var(--color-background);color:var(--color-foreground);-webkit-font-smoothing:antialiased;font-family:Manrope,system-ui,sans-serif}html{scroll-behavior:smooth}}@layer components;@layer utilities{.block{display:block}.min-h-screen{min-height:100vh}.grow{flex-grow:1}.transform{transform:var(--tw-rotate-x,) var(--tw-rotate-y,) var(--tw-rotate-z,) var(--tw-skew-x,) var(--tw-skew-y,)}.shadow{--tw-shadow:0 1px 3px 0 var(--tw-shadow-color,#0000001a), 0 1px 2px -1px var(--tw-shadow-color,#0000001a);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}}@property --tw-animation-delay{syntax:"*";inherits:false;initial-value:0s}@property --tw-animation-direction{syntax:"*";inherits:false;initial-value:normal}@property --tw-animation-duration{syntax:"*";inherits:false}@property --tw-animation-fill-mode{syntax:"*";inherits:false;initial-value:none}@property --tw-animation-iteration-count{syntax:"*";inherits:false;initial-value:1}@property --tw-enter-blur{syntax:"*";inherits:false;initial-value:0}@property --tw-enter-opacity{syntax:"*";inherits:false;initial-value:1}@property --tw-enter-rotate{syntax:"*";inherits:false;initial-value:0}@property --tw-enter-scale{syntax:"*";inherits:false;initial-value:1}@property --tw-enter-translate-x{syntax:"*";inherits:false;initial-value:0}@property --tw-enter-translate-y{syntax:"*";inherits:false;initial-value:0}@property --tw-exit-blur{syntax:"*";inherits:false;initial-value:0}@property --tw-exit-opacity{syntax:"*";inherits:false;initial-value:1}@property --tw-exit-rotate{syntax:"*";inherits:false;initial-value:0}@property --tw-exit-scale{syntax:"*";inherits:false;initial-value:1}@property --tw-exit-translate-x{syntax:"*";inherits:false;initial-value:0}@property --tw-exit-translate-y{syntax:"*";inherits:false;initial-value:0}:root{--radius:.75rem;--background:oklch(99% .004 150);--foreground:oklch(20% .04 265);--card:oklch(100% 0 0);--card-foreground:oklch(20% .04 265);--popover:oklch(100% 0 0);--popover-foreground:oklch(20% .04 265);--primary:oklch(47% .08 160);--primary-foreground:oklch(99% .004 150);--secondary:oklch(96% .015 155);--secondary-foreground:oklch(20% .04 265);--muted:oklch(96% .01 155);--muted-foreground:oklch(50% .02 260);--accent:oklch(94% .03 158);--accent-foreground:oklch(35% .07 160);--destructive:oklch(57.7% .245 27.325);--destructive-foreground:oklch(98.4% .003 247.858);--border:oklch(91% .01 155);--input:oklch(91% .01 155);--ring:oklch(47% .08 160);--chart-1:oklch(64.6% .222 41.116);--chart-2:oklch(60% .118 184.704);--chart-3:oklch(39.8% .07 227.392);--chart-4:oklch(82.8% .189 84.429);--chart-5:oklch(76.9% .188 70.08);--sidebar:oklch(98.4% .003 247.858);--sidebar-foreground:oklch(12.9% .042 264.695);--sidebar-primary:oklch(20.8% .042 265.755);--sidebar-primary-foreground:oklch(98.4% .003 247.858);--sidebar-accent:oklch(96.8% .007 247.896);--sidebar-accent-foreground:oklch(20.8% .042 265.755);--sidebar-border:oklch(92.9% .013 255.508);--sidebar-ring:oklch(70.4% .04 256.788)}.dark{--background:oklch(12.9% .042 264.695);--foreground:oklch(98.4% .003 247.858);--card:oklch(20.8% .042 265.755);--card-foreground:oklch(98.4% .003 247.858);--popover:oklch(20.8% .042 265.755);--popover-foreground:oklch(98.4% .003 247.858);--primary:oklch(92.9% .013 255.508);--primary-foreground:oklch(20.8% .042 265.755);--secondary:oklch(27.9% .041 260.031);--secondary-foreground:oklch(98.4% .003 247.858);--muted:oklch(27.9% .041 260.031);--muted-foreground:oklch(70.4% .04 256.788);--accent:oklch(27.9% .041 260.031);--accent-foreground:oklch(98.4% .003 247.858);--destructive:oklch(70.4% .191 22.216);--destructive-foreground:oklch(98.4% .003 247.858);--border:oklch(100% 0 0/.1);--input:oklch(100% 0 0/.15);--ring:oklch(55.1% .027 264.364);--chart-1:oklch(48.8% .243 264.376);--chart-2:oklch(69.6% .17 162.48);--chart-3:oklch(76.9% .188 70.08);--chart-4:oklch(62.7% .265 303.9);--chart-5:oklch(64.5% .246 16.439);--sidebar:oklch(20.8% .042 265.755);--sidebar-foreground:oklch(98.4% .003 247.858);--sidebar-primary:oklch(48.8% .243 264.376);--sidebar-primary-foreground:oklch(98.4% .003 247.858);--sidebar-accent:oklch(27.9% .041 260.031);--sidebar-accent-foreground:oklch(98.4% .003 247.858);--sidebar-border:oklch(100% 0 0/.1);--sidebar-ring:oklch(55.1% .027 264.364)}@property --tw-translate-x{syntax:"*";inherits:false;initial-value:0}@property --tw-translate-y{syntax:"*";inherits:false;initial-value:0}@property --tw-translate-z{syntax:"*";inherits:false;initial-value:0}@property --tw-rotate-x{syntax:"*";inherits:false}@property --tw-rotate-y{syntax:"*";inherits:false}@property --tw-rotate-z{syntax:"*";inherits:false}@property --tw-skew-x{syntax:"*";inherits:false}@property --tw-skew-y{syntax:"*";inherits:false}@property --tw-space-y-reverse{syntax:"*";inherits:false;initial-value:0}@property --tw-space-x-reverse{syntax:"*";inherits:false;initial-value:0}@property --tw-divide-y-reverse{syntax:"*";inherits:false;initial-value:0}@property --tw-border-style{syntax:"*";inherits:false;initial-value:solid}@property --tw-leading{syntax:"*";inherits:false}@property --tw-font-weight{syntax:"*";inherits:false}@property --tw-tracking{syntax:"*";inherits:false}@property --tw-ordinal{syntax:"*";inherits:false}@property --tw-slashed-zero{syntax:"*";inherits:false}@property --tw-numeric-figure{syntax:"*";inherits:false}@property --tw-numeric-spacing{syntax:"*";inherits:false}@property --tw-numeric-fraction{syntax:"*";inherits:false}@property --tw-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-shadow-color{syntax:"*";inherits:false}@property --tw-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-inset-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-inset-shadow-color{syntax:"*";inherits:false}@property --tw-inset-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-ring-color{syntax:"*";inherits:false}@property --tw-ring-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-inset-ring-color{syntax:"*";inherits:false}@property --tw-inset-ring-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-ring-inset{syntax:"*";inherits:false}@property --tw-ring-offset-width{syntax:"<length>";inherits:false;initial-value:0}@property --tw-ring-offset-color{syntax:"*";inherits:false;initial-value:#fff}@property --tw-ring-offset-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-outline-style{syntax:"*";inherits:false;initial-value:solid}@property --tw-blur{syntax:"*";inherits:false}@property --tw-brightness{syntax:"*";inherits:false}@property --tw-contrast{syntax:"*";inherits:false}@property --tw-grayscale{syntax:"*";inherits:false}@property --tw-hue-rotate{syntax:"*";inherits:false}@property --tw-invert{syntax:"*";inherits:false}@property --tw-opacity{syntax:"*";inherits:false}@property --tw-saturate{syntax:"*";inherits:false}@property --tw-sepia{syntax:"*";inherits:false}@property --tw-drop-shadow{syntax:"*";inherits:false}@property --tw-drop-shadow-color{syntax:"*";inherits:false}@property --tw-drop-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-drop-shadow-size{syntax:"*";inherits:false}@property --tw-backdrop-blur{syntax:"*";inherits:false}@property --tw-backdrop-brightness{syntax:"*";inherits:false}@property --tw-backdrop-contrast{syntax:"*";inherits:false}@property --tw-backdrop-grayscale{syntax:"*";inherits:false}@property --tw-backdrop-hue-rotate{syntax:"*";inherits:false}@property --tw-backdrop-invert{syntax:"*";inherits:false}@property --tw-backdrop-opacity{syntax:"*";inherits:false}@property --tw-backdrop-saturate{syntax:"*";inherits:false}@property --tw-backdrop-sepia{syntax:"*";inherits:false}@property --tw-duration{syntax:"*";inherits:false}@property --tw-ease{syntax:"*";inherits:false}@property --tw-content{syntax:"*";inherits:false;initial-value:""}
-</style><title>SoraCredit — Microlending for Africa's saving groups</title><meta name="description" content="Easy loans for Africa's saving groups. Apply and get money in hours, with low rates, no deposit, and rewards for paying early."><meta property="og:title" content="SoraCredit — Microlending for Africa's saving groups"><meta property="og:description" content="Accessible loans for saving groups. Money in hours, no deposit, and rewards for those who pay early."><meta property="og:type" content="website"><meta property="og:url" content="https://soracredit.app/"><link rel="canonical" href="https://soracredit.app/"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="assets/favicon.png" type="image/png" sizes="512x512"><link rel="icon" href="favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SoraCredit — Microlending for Africa's saving groups</title>
+<meta name="description" content="Easy loans for Africa's saving groups. Apply and get money in hours, with low rates, no deposit, and rewards for paying early.">
+<meta property="og:title" content="SoraCredit — Microlending for Africa's saving groups">
+<meta property="og:description" content="Accessible loans for saving groups. Money in hours, no deposit, and rewards for those who pay early.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://soracredit.app/">
+<meta property="og:image" content="https://soracredit.app/assets/social-preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SoraCredit — Microlending for Africa's saving groups">
+<meta name="twitter:description" content="Accessible loans for saving groups. Money in hours, no deposit, and rewards for those who pay early.">
+<meta name="twitter:image" content="https://soracredit.app/assets/social-preview.jpg">
+<link rel="canonical" href="https://soracredit.app/">
+<link rel="icon" href="/assets/favicon.png" type="image/png" sizes="512x512">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<script type="module" src="/src/main.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+  <a class="logo" href="#top" aria-label="SoraCredit home"><img src="/assets/soracredit-logo-520.webp" alt="SoraCredit" width="520" height="100"></a>
+  <nav aria-label="Main"><a href="#benefits">Why SoraCredit</a><a href="#traction">Traction</a><a href="#story">Our story</a><a href="#team">Team</a></nav>
+  <a class="btn btn-navy" href="#contact">Contact the founder</a>
+</div></header>
 
-<meta name="twitter:title" content="SoraCredit — Microlending for Africa&#x27;s saving groups"><meta name="twitter:description" content="Accessible loans for saving groups. Money in hours, no deposit, and rewards for those who pay early."><meta property="og:image" content="https://soracredit.app/assets/social-preview.jpg"><meta name="twitter:image" content="https://soracredit.app/assets/social-preview.jpg"><style id="bora-white">
-:root{--primary:#05063e;--primary-foreground:#fff;--ring:#c43bed;--foreground:#0b0c3f;--background:#fff;--secondary:#fff;--muted:#f5f5f5;--accent:#f1f1f1;--accent-foreground:#1f2937;
-  --border:#e5e7eb;--input:#e5e7eb}
-body{background:#fff}
-.bg-secondary{box-shadow:0 0 0 1px var(--border)}
-</style><style id="sc-tokens">
-/* ===== Design tokens: every colour, size, space and radius on the page comes from here ===== */
-:root{
-  /* Colour */
-  --c-navy:#05063e; --c-ink:#0b0c3f; --c-muted:#2f3250; --c-surface:#f5f6f8; --c-white:#fff;
-  --c-on-dark:#fff; --c-on-dark-muted:#e4e5ee;
-  --c-green:#33cc34; --c-green-hover:#4fe050; --c-orange:#f6a315; --c-pink:#ea67b7; --c-purple:#c43bed;
-  --c-green-ink:#1a7f1b; --c-orange-ink:#a85f00; --c-pink-ink:#b8287a; --c-purple-ink:#8a1fbf;
-  --c-stripe:linear-gradient(90deg,var(--c-orange) 0 25%,var(--c-green) 25% 50%,var(--c-pink) 50% 75%,var(--c-purple) 75% 100%);
-  /* Type: one family, five sizes */
-  --font:Manrope,system-ui,sans-serif;
-  --fs-h1:clamp(2.25rem,3.6vw,3rem);    /* 36 -> 48px */
-  --fs-h2:clamp(1.625rem,2.4vw,2rem);   /* 26 -> 32px */
-  --fs-h3:1.25rem;                      /* 20px */
-  --fs-lead:1.1875rem;                  /* 19px, intro text */
-  --fs-body:1.0625rem;                  /* 17px */
-  --fs-small:1rem;                       /* 16px, the smallest text on the page */
-  --lh-tight:1.1; --lh-body:1.6;
-  /* Space */
-  --space-1:.5rem; --space-2:1rem; --space-3:1.5rem; --space-4:2rem; --space-5:3rem; --space-6:4rem;
-  --space-section:clamp(5rem,10vw,8rem);
-  /* Layout */
-  --content:72rem; --gutter:1.5rem; --label-col:180px;
-  /* Radius */
-  --radius-sm:4px; --radius:8px; --radius-round:999px;
-  /* Carousel / Tailwind variables mapped onto the tokens */
-  --foreground:var(--c-ink); --muted-foreground:var(--c-muted); --ring:var(--c-navy); --border:#e5e7eb;
-}
-body{font-family:var(--font);font-size:var(--fs-body);font-weight:500;line-height:var(--lh-body);color:var(--c-ink);background:var(--c-white);-webkit-font-smoothing:antialiased}
-.c-wrap{max-width:var(--content);margin:0 auto;padding:0 var(--gutter)}
-.c-sec{padding:var(--space-section) 0}
-.c-h1{font-size:var(--fs-h1);line-height:var(--lh-tight);font-weight:800;letter-spacing:-.02em}
-.c-h2{font-size:var(--fs-h2);line-height:var(--lh-tight);font-weight:800;letter-spacing:-.015em;margin-bottom:var(--space-4)}
-.c-h3{font-size:var(--fs-h3);line-height:1.3;font-weight:700}
-.c-small{font-size:var(--fs-small)}
-.c-muted{color:var(--c-muted)}
-.c-dark{background:var(--c-navy);color:var(--c-on-dark)}
-
-/* Focus and hover */
-:focus-visible{outline:3px solid var(--c-navy);outline-offset:3px;border-radius:var(--radius-sm)}
-.c-dark :focus-visible{outline-color:var(--c-on-dark)}
-.c-link{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:transparent;transition:text-decoration-color .15s}
-.c-link:hover{text-decoration-color:currentColor}
-
-/* Buttons: one shape, three fills */
-.c-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-1);min-height:3rem;padding:0 var(--space-3);
-  border-radius:var(--radius);border:2px solid transparent;font-size:var(--fs-small);font-weight:700;line-height:1;white-space:nowrap;transition:background .15s,color .15s,border-color .15s}
-.c-btn--green{background:var(--c-green);color:var(--c-navy)}
-.c-btn--green:hover{background:var(--c-green-hover)}
-.c-btn--navy{background:var(--c-navy);color:var(--c-on-dark)}
-.c-btn--navy:hover{background:#1c1e66}
-.c-btn--outline{border-color:var(--c-on-dark);color:var(--c-on-dark)}
-.c-btn--outline:hover{background:var(--c-on-dark);color:var(--c-navy)}
-
-/* Nav */
-.c-nav{position:sticky;top:0;z-index:50;background:var(--c-white)}
-.c-nav::after,.c-footer::before{content:"";position:absolute;left:0;right:0;height:3px;background:var(--c-stripe)}
-.c-nav::after{bottom:0}
-.c-nav .c-wrap{display:flex;align-items:center;justify-content:space-between;height:4.5rem}
-.c-nav img{height:40px;width:auto}
-.c-nav a:first-child{flex-shrink:0}
-@media (max-width:420px){.c-nav img{height:32px}.c-hide-xs{display:none}}
-.c-nav ul{display:flex;align-items:center;gap:var(--space-4);font-size:var(--fs-small);font-weight:600}
-.c-nav li.c-hide-sm{display:none}
-@media (min-width:640px){.c-nav li.c-hide-sm{display:list-item}}
-.c-nav .c-btn{min-height:2.75rem;padding:0 var(--space-2);gap:0}
-
-/* Hero: static, one message */
-.c-hero{padding:var(--space-6) 0}
-.c-hero .c-wrap{display:grid;gap:var(--space-5);align-items:center}
-@media (min-width:900px){.c-hero .c-wrap{grid-template-columns:1fr 1fr;gap:var(--space-6)}.c-hero{padding:var(--space-section) 0}}
-.c-eyebrow{font-size:var(--fs-small);font-weight:700;color:var(--c-orange);margin-bottom:var(--space-2)}
-.c-hero .c-lead{margin-top:var(--space-3);max-width:32rem;color:var(--c-on-dark-muted)}
-.c-ctas{display:flex;flex-wrap:wrap;gap:var(--space-2);margin-top:var(--space-4)}
-.c-photo{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:var(--radius)}
-
-/* Offer cards */
-.c-cards{display:grid;gap:var(--space-3);margin-top:var(--space-5)}
-@media (min-width:640px){.c-cards{grid-template-columns:1fr 1fr}}
-@media (min-width:1024px){.c-cards{grid-template-columns:repeat(4,1fr)}}
-.c-card{background:var(--c-surface);border-radius:var(--radius);padding:var(--space-4) var(--space-3);border-top:4px solid var(--c-orange)}
-.c-card:nth-child(2){border-top-color:var(--c-green)}
-.c-card:nth-child(3){border-top-color:var(--c-pink)}
-.c-card:nth-child(4){border-top-color:var(--c-purple)}
-.c-card p{margin-top:var(--space-1)}
-.c-rates{margin-top:var(--space-5)}
-.c-rates strong{font-size:var(--fs-h3);font-weight:800}
-
-/* Carousel: kept, with a lighter shadow and type from the scale */
-.c-app .bpc{margin-top:var(--space-5)}
-.c-app .bpc-phone{box-shadow:0 0 0 2px #2a2f3a,0 12px 24px -14px rgba(15,23,42,.35)}
-.c-app .bpc-caption{font-size:var(--fs-body);font-weight:700}
-.c-app .bpc-hint{font-size:var(--fs-small);color:var(--c-muted)}
-.c-app .bpc-dots .bpc-dot[aria-current="true"]{background:var(--c-purple)}
-.c-app .bpc-btn{width:44px;height:44px}
-
-/* Traction */
-.c-traction img{height:clamp(48px,7vw,80px);width:auto;max-width:100%;margin-bottom:var(--space-5)}
-.c-stats{display:grid;gap:var(--space-4);margin-top:var(--space-3)}
-@media (min-width:640px){.c-stats{grid-template-columns:repeat(3,1fr)}}
-.c-stat{font-size:var(--fs-h1);line-height:1;font-weight:800;letter-spacing:-.02em;white-space:nowrap;color:var(--c-green)}
-.c-stats>div:nth-child(2) .c-stat{color:var(--c-orange)}
-.c-stats>div:nth-child(3) .c-stat{color:var(--c-pink)}
-.c-stats p+p{margin-top:var(--space-1);color:var(--c-on-dark);font-size:var(--fs-body)}
-
-/* Label + content rows */
-.c-row{display:grid;gap:var(--space-3)}
-@media (min-width:768px){.c-row{grid-template-columns:var(--label-col) 1fr;gap:var(--space-5)}}
-.c-label{font-size:var(--fs-small);font-weight:800;letter-spacing:.01em;color:var(--c-purple-ink)}
-.c-label::before{content:"";display:block;width:24px;height:3px;border-radius:var(--radius-sm);margin-bottom:var(--space-1);background:currentColor}
-.c-label--green{color:var(--c-green-ink)} .c-label--orange{color:var(--c-orange-ink)} .c-label--pink{color:var(--c-pink-ink)}
-.c-dark .c-label{color:var(--c-on-dark-muted)}
-
-/* Quotes */
-.c-quotes{display:grid;gap:var(--space-5)}
-@media (min-width:640px){.c-quotes{grid-template-columns:1fr 1fr}}
-.c-quotes article{border-left:3px solid var(--c-pink);padding-left:var(--space-3)}
-.c-quotes article:nth-child(2){border-left-color:var(--c-purple)}
-.c-quotes p{margin-top:var(--space-2)}
-.c-photos{display:grid;gap:var(--space-3);margin-top:var(--space-5)}
-@media (min-width:640px){.c-photos{grid-template-columns:1fr 1fr}}
-
-/* App and access list */
-.c-list li{display:flex;gap:var(--space-2);align-items:baseline;padding:var(--space-1) 0}
-.c-list li::before{content:"";flex-shrink:0;width:.5rem;height:.5rem;border-radius:var(--radius-round);background:var(--c-green);transform:translateY(-.15em)}
-.c-list li:nth-child(2)::before{background:var(--c-orange)}
-
-/* Team */
-.c-team{display:grid;gap:var(--space-5)}
-@media (min-width:640px){.c-team{grid-template-columns:1fr 1fr}}
-.c-team>div{display:flex;gap:var(--space-3);align-items:flex-start}
-.c-team img{width:72px;height:72px;flex-shrink:0;border-radius:var(--radius-round);object-fit:cover;box-shadow:0 0 0 3px var(--c-white),0 0 0 6px var(--c-orange)}
-.c-team>div:nth-child(2) img{box-shadow:0 0 0 3px var(--c-white),0 0 0 6px var(--c-green)}
-.c-team>div:nth-child(3) img{box-shadow:0 0 0 3px var(--c-white),0 0 0 6px var(--c-pink)}
-.c-team>div:nth-child(4) img{box-shadow:0 0 0 3px var(--c-white),0 0 0 6px var(--c-purple)}
-.c-role{font-size:var(--fs-small);font-weight:700}
-.c-team p+p{margin-top:var(--space-1)}
-
-/* Where we've worked and studied: a slow, looping logo strip. Logos sit on
-   white with no boxes; heights are set per logo so they look the same size.
-   Pauses on hover and with the Pause button; still for reduced-motion users. */
-.c-logos{--logo-scale:1;--logo-gap:4.5rem}
-@media (max-width:639px){.c-logos{--logo-scale:.7;--logo-gap:3rem}}
-.c-logos-head{display:flex;align-items:baseline;justify-content:space-between;gap:var(--space-3)}
-.c-logos-head .c-h2{font-size:var(--fs-h3);line-height:1.3}
-.c-marquee-toggle{flex-shrink:0;background:none;border:0;padding:var(--space-1) 0;font:inherit;font-size:var(--fs-small);font-weight:700;color:var(--c-navy);cursor:pointer}
-.c-marquee{overflow:hidden;padding:var(--space-2) 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.c-marquee-track{display:flex;width:max-content;animation:c-marquee 18s linear infinite}
-.c-marquee:hover .c-marquee-track,.c-marquee-track.is-paused{animation-play-state:paused}
-.c-marquee ul{display:flex;align-items:center;flex-shrink:0;gap:var(--logo-gap);padding-right:var(--logo-gap)}
-.c-marquee img{display:block;width:auto;max-width:none;height:calc(var(--logo-h) * var(--logo-scale))}
-@keyframes c-marquee{to{transform:translateX(-50%)}}
-@media (prefers-reduced-motion:reduce){
-  .c-marquee-track{animation:none;width:auto}
-  .c-marquee{-webkit-mask-image:none;mask-image:none;max-width:var(--content);margin:0 auto;padding:var(--space-2) var(--gutter)}
-  .c-marquee ul{flex-wrap:wrap;flex-shrink:1;row-gap:var(--space-5)}
-  .c-marquee ul[aria-hidden],.c-marquee-toggle{display:none}
-}
-.l-dartmouth{--logo-h:92px} .l-uon{--logo-h:88px} .l-trivelta{--logo-h:40px} .l-rebet{--logo-h:42px}
-.l-somtel{--logo-h:74px} .l-later{--logo-h:52px} .l-plymouth{--logo-h:46px}
-/* Contact */
-.c-email{font-size:var(--fs-h3);font-weight:700;color:var(--c-navy)}
-.c-contact .c-btn{margin-top:var(--space-4)}
-
-/* Footer */
-.c-footer{position:relative;padding:var(--space-5) 0}
-.c-footer::before{top:0}
-.c-footer .c-wrap{display:flex;align-items:center;justify-content:space-between;gap:var(--space-2)}
-.c-footer img{height:36px;width:auto}
-</style><style id="sc-mobile">
-/* Mobile pass */
-/* The app carousel's side phones hung past the right edge, so the page scrolled sideways */
-.c-app{overflow-x:clip}
-/* Touch targets: at least 44px for links and buttons, 24px for the carousel dots */
-.c-nav a:first-child{display:inline-flex;align-items:center;min-height:44px}
-.c-email{display:inline-block;padding:var(--space-1) 0}
-.c-marquee-toggle{min-height:44px;min-width:44px}
-.bpc-dots{gap:0}
-.bpc-dot{box-sizing:content-box;border:8px solid transparent!important;background-clip:padding-box}
-@media (max-width:639px){
-  /* Offer cards: tighter, so the four of them take less scrolling */
-  .c-card{padding:var(--space-3)}
-  /* Hero buttons: full width, easy to hit */
-  .bora-hero .ctas{display:grid;grid-template-columns:1fr}
-  .bora-hero .ctas .c-btn{width:100%}
-  /* Team: photo beside name and role, bio full width below (was a narrow column) */
-  .c-team>div{display:grid;grid-template-columns:auto 1fr;column-gap:var(--space-3);row-gap:0;align-items:center}
-  .c-team>div>img{grid-row:1/3;width:64px;height:64px}
-  .c-team>div>div{display:contents}
-  .c-team .c-h3{align-self:end}
-  .c-team .c-role{align-self:start}
-  .c-team p.c-muted{grid-column:1/-1;margin-top:var(--space-2)}
-}
-/* Very narrow phones: slightly smaller logo so it doesn't touch the Contact button */
-@media (max-width:359px){.c-nav img{height:28px}}
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-</style>
-</head><body><!--$--><main class="min-h-screen">
-<nav class="c-nav"><div class="c-wrap">
-<a href="#" aria-label="SoraCredit home"><img src="assets/soracredit-logo-520.webp" alt="SoraCredit" width="520" height="100"></a>
-<ul>
-<li class="c-hide-sm"><a class="c-link" href="#traction">Traction</a></li>
-<li class="c-hide-sm"><a class="c-link" href="#team">Team</a></li>
-<li><a class="c-btn c-btn--navy" href="#contact">Contact<span class="c-hide-xs">&nbsp;the founder</span></a></li>
-</ul>
-</div></nav>
-
-<header class="bora-hero">
-<style>
-.bora-hero{position:relative;height:clamp(560px,calc(100svh - 3.5rem),920px);display:flex;align-items:flex-end;overflow:hidden;color:#fff}
-.bora-hero{background:#05063e;container-type:size}
-.bora-reel-band{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .5s}
-.bora-reel-band.is-ready{opacity:1}
-.bora-hero-tagline{position:absolute;z-index:1;top:clamp(1.75rem,5cqh,3.5rem);left:0;right:0;margin:0 auto;padding:0 1.5rem;max-width:44rem;text-align:center;font-size:clamp(1.5rem,3vw,2.5rem);font-weight:800;line-height:1.1;letter-spacing:-.02em;color:#fff;text-shadow:0 2px 16px rgba(0,0,0,.6)}
-.bora-reel-tile{position:absolute;transform-style:preserve-3d}
-.bora-reel-slice{position:absolute;top:0;overflow:hidden;background:#1b2230}
-.bora-reel-slice img{position:absolute;top:0;max-width:none;object-fit:cover}
-@media (prefers-reduced-motion:reduce){.bora-reel-tile{animation-play-state:paused!important}}
-.bora-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to right,rgba(0,0,0,.8) 0%,rgba(0,0,0,.7) 35%,rgba(0,0,0,.35) 52%,rgba(0,0,0,0) 68%),linear-gradient(to top,rgba(0,0,0,.5) 0%,rgba(0,0,0,0) 45%)}
-@media (max-width:640px){.bora-hero::after{background:linear-gradient(to top,rgba(0,0,0,.88) 0%,rgba(0,0,0,.75) 45%,rgba(0,0,0,.35) 56%,rgba(0,0,0,0) 66%)}.bora-hero{height:clamp(680px,calc(100svh - 3.5rem),920px)}.bora-hero-inner{padding-bottom:2.5rem!important}.bora-hero-tagline{top:1.25rem!important}}
-.bora-hero-inner{position:relative;z-index:1;text-shadow:0 1px 3px rgba(0,0,0,.5),0 2px 16px rgba(0,0,0,.5);width:100%;max-width:72rem;margin:0 auto;padding:0 1.5rem 4.5rem}
-.bora-hero h1{max-width:40rem;font-size:clamp(2.5rem,5.2vw,4.5rem);font-weight:800;line-height:1.02;letter-spacing:-.025em}
-.bora-hero .eyebrow{font-size:.875rem;font-weight:600;letter-spacing:.02em;color:#fff}
-.bora-hero .lead{margin-top:1.5rem;max-width:32rem;font-size:clamp(1.05rem,1.6vw,1.25rem);color:rgba(255,255,255,.95)}
-.bora-hero .ctas{margin-top:2rem;display:flex;flex-wrap:wrap;gap:1rem;align-items:center}
-.bora-hero .ghost{display:inline-flex;align-items:center;height:2.5rem;padding:0 1.5rem;border-radius:999px;
-  border:1px solid rgba(255,255,255,.6);color:#fff;font-size:.875rem;font-weight:500;transition:background .2s}
-.bora-hero .ghost:hover{background:rgba(255,255,255,.12)}
-/* SoraCredit: brand green for the main call to action on the navy hero. */
-.bora-hero:not(.bora-hero--light) .ctas .bg-primary{background:#33cc34;color:#05063e;font-weight:600}
-.bora-hero:not(.bora-hero--light) .ctas .bg-primary:hover{background:#2eb82f}
-/* Light hero: add class "bora-hero--light" to the header; remove it to go back to dark. */
-.bora-hero--light{background:#fff;color:#05063e}
-.bora-hero--light .bora-reel-slice{background:#eef0ee}
-.bora-hero--light::after{background:linear-gradient(to right,rgba(255,255,255,.94) 0%,rgba(255,255,255,.82) 35%,rgba(255,255,255,.4) 52%,rgba(255,255,255,0) 68%),linear-gradient(to top,rgba(255,255,255,.6) 0%,rgba(255,255,255,0) 45%)}
-@media (max-width:640px){.bora-hero--light::after{background:linear-gradient(to top,#fff 0%,rgba(255,255,255,.92) 45%,rgba(255,255,255,.45) 56%,rgba(255,255,255,0) 66%)}}
-.bora-hero--light .bora-hero-inner,.bora-hero--light .bora-hero-tagline{text-shadow:none}
-.bora-hero--light .bora-hero-tagline{color:#05063e}
-.bora-hero--light .eyebrow{color:var(--primary)}
-.bora-hero--light .lead{color:#374151}
-.bora-hero--light .ghost{border-color:rgba(11,15,25,.3);color:#05063e}
-.bora-hero--light .ghost:hover{background:rgba(11,15,25,.06)}
-/* Orange hero (SoraCredit brand orange): class "bora-hero--green" on the header. Navy text, 9.2:1 on the orange. */
-.bora-hero--green{background:#f6a315;color:#05063e}
-.bora-hero--green .bora-reel-slice{background:#e39412}
-.bora-hero--green::after{background:linear-gradient(to right,rgba(246,163,21,.96) 0%,rgba(246,163,21,.86) 35%,rgba(246,163,21,.42) 52%,rgba(246,163,21,0) 68%),linear-gradient(to top,rgba(246,163,21,.6) 0%,rgba(246,163,21,0) 45%)}
-@media (max-width:640px){.bora-hero--green::after{background:linear-gradient(to top,#f6a315 0%,rgba(246,163,21,.94) 45%,rgba(246,163,21,.5) 56%,rgba(246,163,21,0) 66%)}}
-.bora-hero--green .bora-hero-inner,.bora-hero--green .bora-hero-tagline{text-shadow:none}
-.bora-hero--green .bora-hero-tagline{color:#05063e}
-.bora-hero.bora-hero--green .eyebrow{color:#05063e;font-weight:700}
-.bora-hero--green .lead{color:#05063e}
-.bora-hero.bora-hero--green .ctas .bg-primary{background:#05063e;color:#fff;font-weight:600}
-.bora-hero.bora-hero--green .ctas .bg-primary:hover{background:#15175a}
-.bora-hero--green .ghost{border-color:rgba(5,6,62,.55);color:#05063e;font-weight:600}
-.bora-hero--green .ghost:hover{background:rgba(5,6,62,.08)}
-
-/* Clean-up: hero text on the type scale, buttons on the shared style */
-.bora-hero h1{font-size:var(--fs-h1);line-height:var(--lh-tight);margin-top:var(--space-2)}
-.bora-hero .eyebrow{font-size:var(--fs-small);font-weight:700;color:var(--c-orange)}
-.bora-hero .lead{font-size:var(--fs-lead);font-weight:500;color:#fff;margin-top:var(--space-3)}
-.bora-hero .ctas{margin-top:var(--space-4);gap:var(--space-2)}
-.bora-hero .c-btn{text-shadow:none}
-.bora-hero .bora-hero-inner{max-width:var(--content);padding-left:var(--gutter);padding-right:var(--gutter)}
-.bora-hero :focus-visible{outline-color:#fff}
-/* Phones: room for the larger text below the photo row */
-@media (max-width:640px){.bora-hero{height:clamp(820px,calc(100svh - 4.5rem),960px)}}
-@media (max-width:350px){.bora-hero{height:clamp(900px,calc(100svh - 4.5rem),1000px)}}
-
-/* Photos in front (desktop and tablets): the reel sits above the tagline with no
-   dark fade over it; the headline block stays on top so it is always readable.
-   Phones keep the tagline in front, because tiles there swing close to the
-   viewer and would hide it. */
-@media (min-width:641px){
-  .bora-hero{height:clamp(760px,calc(100svh - 4.5rem),980px)}
-  .bora-reel-band{z-index:1}
-  .bora-hero::after{display:none}
-  .bora-hero-tagline{z-index:3;max-width:none;font-size:clamp(2.25rem,4.2vw,3.75rem);text-wrap:balance;line-height:1;letter-spacing:-.03em;color:#fff;
-    text-shadow:0 2px 4px rgba(0,0,0,.55),0 4px 24px rgba(0,0,0,.6),0 0 48px rgba(5,6,62,.5)}  /* in front of the photos (user request) */
-  .bora-hero .bora-hero-inner{z-index:2}
-  .bora-hero .bora-hero-inner::before{content:"";position:absolute;z-index:-1;left:-100vw;right:-100vw;top:-3rem;bottom:0;  /* full width: no hard edge on wide screens */
-    background:linear-gradient(to top,var(--c-navy) 0%,var(--c-navy) 55%,rgba(5,6,62,0) 100%);pointer-events:none}
-}
-</style>
-<div class="bora-reel-band" aria-hidden="true"></div><p class="bora-hero-tagline">For the businesses that keep Africa’s markets running.</p>
-<div class="bora-hero-inner">
-<p class="eyebrow">Loans for Africa’s saving groups</p>
-<h1>Apply and get<br>a business loan.</h1>
-<p class="lead">Easy-to-access loans for saving groups. We vet and credit score their groups using proprietary technology. Simple to apply, with money in hours.</p>
-<div class="ctas"><a class="c-btn c-btn--green" href="#contact">Contact the founder</a><a class="c-btn c-btn--outline" href="#traction">See traction ›</a></div>
-</div>
-<script>
-/* Curved photo reel: a vanilla port of the "Tilted Grid Hero" component.
- * One row of photos streams right to left around the inside of a cylinder.
- * Each tile is cut into vertical strips, each a flat facet of the curve, and
- * one rotateY animation per tile carries it along the arc. A tile takes its
- * next photo each time it wraps, out of sight. */
-(function () {
-  var root = document.querySelector(".bora-hero");
-  if (!root) return;
-  var band = root.querySelector(".bora-reel-band");
-
-  var IMAGES = window.innerWidth < 640
-    ? ["assets/reel-market-stall-800.webp", "assets/reel-fruit-seller-800.webp", "assets/reel-rice-sellers-800.webp"]
-    : ["assets/reel-market-stall.webp", "assets/reel-fruit-seller.webp", "assets/reel-rice-sellers.webp"];
-  var SPEED = 4;          // seconds for the row to advance one tile
-  var TILE_HEIGHT, AXIS, MAX_WIDTH;  // set per screen size in fit()
-  var ASPECT = 16 / 9;
-  var GAP = 6;            // % of a tile's height
-  var FADE = 12;          // width of the fade at each end, % of the width
-  var BEND = (80 * Math.PI) / 180;
-  var SLICES = 16, CAMERA, r, radius;
-  // Phones: bigger tiles, sitting high in the open space under the tagline,
-  // clear of the headline and buttons below.
-  function fit(width) {
-    var small = width < 640;
-    TILE_HEIGHT = small ? 27 : 46;  // % of the section's height
-    AXIS = small ? 28 : 47;         // vertical centre of the row, % of the section
-    MAX_WIDTH = small ? 76 : 72;    // widest a tile can be, % of the section's width
-    // Camera distance as a multiple of the cylinder's radius. Further back on
-    // phones, so the ends swell less and stay clear of the text.
-    CAMERA = small ? 4 : 3.2;
-    r = 100 * arc(BEND);
-    radius = +r.toFixed(3) + "cqw";
-    band.style.perspective = +(r * CAMERA).toFixed(3) + "cqw";
-  }
-
-  function arc(b) { return (CAMERA - 1 + Math.cos(b)) / (2 * CAMERA * Math.sin(b)); }
-  function round(n) { return +n.toFixed(4); }
-  function deg(rad) { return (rad * 180) / Math.PI; }
-
-  function measure(width, height) {
-    var h = Math.min((TILE_HEIGHT / 100) * height, ((MAX_WIDTH / 100) * width) / ASPECT);
-    var radius = width * arc(BEND);
-    if (!(h > 0) || !(radius > 0)) return null;
-    var unit = deg(h / radius);
-    var pitch = (ASPECT + GAP / 100) * unit;
-    var limit = deg(BEND) + (ASPECT * unit) / 2;
-    var columns = Math.min(60, Math.max(2, Math.ceil((2 * limit) / pitch)));
-    var sweep = round((columns * pitch) / 2);
-    return { columns: columns, sweep: sweep, unit: round(unit), limit: round(Math.min(sweep, limit)) };
-  }
-
-  function u(n) {
-    return "calc(" + round(n) + " * min(" + TILE_HEIGHT + "cqh, " + round(MAX_WIDTH / ASPECT) + "cqw))";
-  }
-  function turn(d) {
-    return "translateZ(" + radius + ") rotateY(" + round(d) + "deg) translateZ(-" + radius + ")";
-  }
-
-  var mask = "linear-gradient(90deg,transparent,#000 " + FADE + "%,#000 " + (100 - FADE) + "%,transparent)";
-  band.style.maskImage = mask;
-  band.style.webkitMaskImage = mask;
-
-  IMAGES.forEach(function (src) { new Image().src = src; });
-
-  var style = document.createElement("style");
-  root.appendChild(style);
-  var current = null, build = 0;
-
-  function render(L) {
-    current = L;
-    band.style.perspectiveOrigin = "50% " + AXIS + "%";
-    var name = "bora-reel-orbit-" + ++build;
-    var hide = round(((L.sweep - L.limit) / (2 * L.sweep || 1)) * 100);
-    style.textContent =
-      "@keyframes " + name + "{from{transform:" + turn(-L.sweep) + "}to{transform:" + turn(L.sweep) + "}" +
-      "0%," + hide + "%," + (100 - hide) + "%,100%{visibility:hidden}" +
-      (hide + 0.001) + "%," + (100 - hide - 0.001) + "%{visibility:visible}}";
-
-    var share = ASPECT / SLICES;
-    var duration = L.columns * SPEED;
-    band.textContent = "";
-
-    for (var t = 0; t < L.columns; t++) {
-      (function (t) {
-        var first = L.columns - 1 - t;
-        var tile = document.createElement("div");
-        tile.className = "bora-reel-tile";
-        tile.style.left = "calc(50% - " + u(ASPECT / 2) + ")";
-        tile.style.top = "calc(" + AXIS + "% - " + u(0.5) + ")";
-        tile.style.width = u(ASPECT);
-        tile.style.height = u(1);
-        tile.style.animation = name + " " + duration + "s linear " + -t * SPEED + "s infinite";
-
-        var imgs = [];
-        for (var k = 0; k < SLICES; k++) {
-          var slice = document.createElement("div");
-          slice.className = "bora-reel-slice";
-          slice.style.left = u((ASPECT - share) / 2);
-          slice.style.width = k === SLICES - 1 ? u(share) : "calc(" + u(share) + " + 1px)";
-          slice.style.height = u(1);
-          slice.style.transform = turn((ASPECT / 2 - (k + 0.5) * share) * L.unit);
-          if (k === 0) slice.style.borderRadius = "8px 0 0 8px";
-          if (k === SLICES - 1) slice.style.borderRadius = "0 8px 8px 0";
-          var img = document.createElement("img");
-          img.alt = "";
-          img.draggable = false;
-          img.style.left = u(-k * share);
-          img.style.width = u(ASPECT);
-          img.style.height = u(1);
-          slice.appendChild(img);
-          tile.appendChild(slice);
-          imgs.push(img);
-        }
-
-        function show(n) {
-          var src = IMAGES[n % IMAGES.length];
-          imgs.forEach(function (img) { img.src = src; });
-        }
-        show(first);
-        tile.addEventListener("animationiteration", function (e) {
-          // elapsedTime counts whole loops, missed events included.
-          show(Math.round(e.elapsedTime / duration) * L.columns + first);
-        });
-        band.appendChild(tile);
-      })(t);
-    }
-    band.classList.add("is-ready");
-  }
-
-  new ResizeObserver(function (entries) {
-    var box = entries[0].contentRect;
-    fit(box.width);
-    var next = measure(box.width, box.height);
-    if (!next) return;
-    next.axis = AXIS;
-    if (current && current.columns === next.columns && current.sweep === next.sweep && current.unit === next.unit && current.axis === next.axis) return;
-    render(next);
-  }).observe(root);
-})();
-</script></header>
-
-<section class="c-sec c-app"><div class="c-wrap">
-<h2 class="c-h2">Easy from the first tap.</h2>
-<div class="c-cards">
-<div class="c-card"><h3 class="c-h3">Loans for saving groups</h3><p class="c-muted">Easy access to credit, together.</p></div>
-<div class="c-card"><h3 class="c-h3">Credit score groups</h3><p class="c-muted">Using proprietary technology.</p></div>
-<div class="c-card"><h3 class="c-h3">Money in hours</h3><p class="c-muted">A simple application, without branch visits.</p></div>
-<div class="c-card"><h3 class="c-h3">Early payments, rewarded</h3><p class="c-muted">We reward those who pay early.</p></div>
-</div>
-<p class="c-rates c-muted"><strong style="color:var(--c-ink)">Low rates.</strong> No deposit.</p>
-<style>
-.bpc{margin-top:3.5rem;display:flex;flex-direction:column;align-items:center;--w:260px;--off:170px}
-.bpc-stage{position:relative;width:100%;height:calc(var(--w) * 19.5 / 9 + 20px);touch-action:pan-y;user-select:none;cursor:grab}
-.bpc-stage:active{cursor:grabbing}
-.bpc-phone{position:absolute;top:0;left:50%;width:var(--w);aspect-ratio:9/19.5;border-radius:3rem;background:#05063e;padding:10px;
-  box-shadow:0 0 0 2px #2a2f3a,0 30px 60px -20px rgba(15,23,42,.45);
-  transition:transform .55s cubic-bezier(.22,1,.36,1),filter .55s,opacity .55s;will-change:transform}
-.bpc-phone[data-pos="0"]{transform:translateX(-50%);z-index:3}
-.bpc-phone[data-pos="1"]{transform:translateX(calc(-50% + var(--off))) scale(.84) rotate(7deg);z-index:2;filter:brightness(.55);cursor:pointer}
-.bpc-phone[data-pos="-1"]{transform:translateX(calc(-50% - var(--off))) scale(.84) rotate(-7deg);z-index:1;filter:brightness(.55);cursor:pointer}
-.bpc-screen{position:relative;height:100%;border-radius:2.4rem;overflow:hidden;background:#111;padding-top:30px}
-.bpc-screen img{width:100%;height:100%;object-fit:contain;object-position:top;pointer-events:none}
-.bpc-island{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:84px;height:24px;border-radius:999px;background:#000}
-.bpc-caption{margin-top:1.5rem;font-size:1rem;font-weight:600;color:var(--foreground)}
-.bpc-controls{margin-top:.75rem;display:flex;align-items:center;gap:1rem}
-.bpc-btn{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:999px;
-  border:1px solid var(--border);background:#fff;color:var(--foreground);cursor:pointer;transition:background .2s}
-.bpc-btn:hover{background:var(--accent)}
-.bpc-btn:focus-visible,.bpc-dot:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
-.bpc-dots{display:flex;gap:.5rem}
-.bpc-dot{width:8px;height:8px;padding:0;border:0;border-radius:999px;background:#d1d5db;cursor:pointer;transition:width .3s,background .3s}
-.bpc-dot[aria-current="true"]{width:24px;background:var(--foreground)}
-.bpc-hint{margin-top:.75rem;font-size:.8rem;color:var(--muted-foreground)}
-@media (max-width:520px){.bpc{--w:200px;--off:95px}}
-@media (prefers-reduced-motion:reduce){.bpc-phone,.bpc-dot{transition:none}}
-</style>
-<div class="bpc" role="region" aria-roledescription="carousel" aria-label="SoraCredit app screens" data-captions="Get started in minutes|Track and repay your share|See your chama's progress">
-<div class="bpc-stage" aria-live="polite"><div class="bpc-phone" data-i="0" role="group" aria-roledescription="slide" aria-label="1 of 3: Get started in minutes"><div class="bpc-screen"><div class="bpc-island"></div><img src="assets/app-welcome.webp" decoding="async" alt="SoraCredit app welcome screen: Borrow smart, grow together" draggable="false"></div></div><div class="bpc-phone" data-i="1" role="group" aria-roledescription="slide" aria-label="2 of 3: Track and repay your share"><div class="bpc-screen"><div class="bpc-island"></div><img src="assets/app-share.webp" decoding="async" alt="SoraCredit app home screen showing your share of the chama loan, repayment progress and payment history" draggable="false"></div></div><div class="bpc-phone" data-i="2" role="group" aria-roledescription="slide" aria-label="3 of 3: See your chama's progress"><div class="bpc-screen"><div class="bpc-island"></div><img src="assets/app-chama.webp" decoding="async" alt="SoraCredit app chama loan progress showing the group total and each member's repayments" draggable="false"></div></div></div>
-<p class="bpc-caption"></p>
-<div class="bpc-controls">
-<button type="button" class="bpc-btn" data-dir="-1" aria-label="Previous screen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
-<div class="bpc-dots"><button type="button" class="bpc-dot" aria-label="Show screen 1: Get started in minutes"></button><button type="button" class="bpc-dot" aria-label="Show screen 2: Track and repay your share"></button><button type="button" class="bpc-dot" aria-label="Show screen 3: See your chama's progress"></button></div>
-<button type="button" class="bpc-btn" data-dir="1" aria-label="Next screen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
-</div>
-<p class="bpc-hint">Swipe or tap a screen to see the next step</p>
-</div>
-<script>
-(function () {
-  var root = document.currentScript.previousElementSibling;
-  var stage = root.querySelector(".bpc-stage");
-  var phones = root.querySelectorAll(".bpc-phone");
-  var dots = root.querySelectorAll(".bpc-dot");
-  var caption = root.querySelector(".bpc-caption");
-  var caps = root.dataset.captions.split("|");
-  var n = phones.length, i = 0, timer = null;
-  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  function go(k) {
-    i = (k + n) % n;
-    phones.forEach(function (p, j) {
-      var d = (j - i + n) % n;
-      if (d > n / 2) d -= n;
-      p.dataset.pos = d;
-      p.setAttribute("aria-hidden", d === 0 ? "false" : "true");
-    });
-    caption.textContent = caps[i];
-    dots.forEach(function (d, j) { d.setAttribute("aria-current", j === i ? "true" : "false"); });
-  }
-  function start() { if (!reduce) { stop(); timer = setInterval(function () { go(i + 1); }, 4000); } }
-  function stop() { clearInterval(timer); timer = null; }
-
-  root.querySelectorAll(".bpc-btn").forEach(function (b) {
-    b.addEventListener("click", function () { go(i + Number(b.dataset.dir)); start(); });
-  });
-  dots.forEach(function (d, j) { d.addEventListener("click", function () { go(j); start(); }); });
-  root.addEventListener("mouseenter", stop);
-  root.addEventListener("mouseleave", start);
-  root.addEventListener("focusin", stop);
-  root.addEventListener("keydown", function (e) {
-    if (e.key === "ArrowLeft") go(i - 1);
-    if (e.key === "ArrowRight") go(i + 1);
-  });
-
-  var x0 = null;
-  stage.addEventListener("pointerdown", function (e) { x0 = e.clientX; stop(); });
-  stage.addEventListener("pointerup", function (e) {
-    if (x0 === null) return;
-    var dx = e.clientX - x0; x0 = null;
-    if (Math.abs(dx) > 40) {
-      go(i + (dx < 0 ? 1 : -1));
-    } else {
-      var p = e.target.closest(".bpc-phone");
-      if (p && p.dataset.pos !== "0") go(i + Number(p.dataset.pos));
-    }
-    start();
-  });
-
-  go(0);
-  start();
-})();
-</script>
-</div></section>
-
-<section id="traction" class="c-sec c-dark c-traction"><div class="c-wrap">
-<img src="assets/soracredit-logo-white-840.webp" alt="SoraCredit" width="840" height="162" loading="lazy" decoding="async">
-<h2 class="c-label">Traction</h2>
-<div class="c-stats">
-<div><p class="c-stat">+1,967%</p><p>member growth in 2 months</p></div>
-<div><p class="c-stat">310+</p><p>users</p></div>
-<div><p class="c-stat">0%</p><p>defaults</p></div>
-</div>
-</div></section>
-
-<section class="c-sec"><div class="c-wrap c-row">
-<h2 class="c-label">Member voices</h2>
-<div>
-<div class="c-quotes">
-<article><h3 class="c-h3">Omondi Otieno</h3><p class="c-muted">“I plan to grow my loan with SoraCredit to KES 100,000, working towards eventually building a house.”</p></article>
-<article><h3 class="c-h3">Eunice Manano</h3><p class="c-muted">“SoraCredit’s loans are cheaper and friendlier. As members, we feel cared for and supported, so our hard work can bring us real benefits.”</p></article>
-</div>
-<div class="c-photos">
-<img class="c-photo" src="assets/market-women-800.webp" srcset="assets/market-women-800.webp 800w, assets/market-women-1600.webp 1600w" sizes="(min-width:768px) 40vw, 100vw" decoding="async" alt="Businesses selling fresh produce at a market" loading="lazy">
-<img class="c-photo" src="assets/vegetable-business-800.webp" srcset="assets/vegetable-business-800.webp 800w, assets/vegetable-business-1600.webp 1600w" sizes="(min-width:768px) 40vw, 100vw" decoding="async" alt="A vegetable seller at her market stall" loading="lazy">
-</div>
-</div>
-</div></section>
-
-<section class="c-sec" style="padding-top:0"><div class="c-wrap c-row">
-<p class="c-label c-label--green">App and access</p>
-<div>
-<h2 class="c-h2">Easy access, from your phone.</h2>
-<ul class="c-list"><li>Receive loans through M-Pesa</li><li>Keep up to date with SMS updates</li></ul>
-</div>
-</div></section>
-
-<section class="c-sec" style="padding-top:0"><div class="c-wrap c-row">
-<h2 class="c-label c-label--orange">The founder story</h2>
-<p class="c-muted" style="max-width:42rem">I grew up watching saving groups build family homes and pay school fees, one contribution at a time. SoraCredit exists to give those groups the fair, fast credit they’ve always deserved.</p>
-</div></section>
-
-<section id="team" class="c-sec" style="padding-top:0"><div class="c-wrap c-row">
-<h2 class="c-label c-label--pink">Team</h2>
-<div class="c-team">
-<div><img src="assets/justine-moturi-160.webp" alt="Justine Moturi" width="160" height="160" loading="lazy" decoding="async"><div><h3 class="c-h3">Justine Moturi</h3><p class="c-role">Co-founder &amp; CEO</p><p class="c-muted">Former Lead Product Manager at Trivelta, experience building payment infrastructure handling $500M a year for 3 million users. Dartmouth College BA in Economics.</p></div></div>
-<div><img src="assets/wema-goodness-160.webp" alt="Wema Goodness" width="160" height="160" loading="lazy" decoding="async"><div><h3 class="c-h3">Wema Goodness</h3><p class="c-role">Co-founder &amp; CTO</p><p class="c-muted">Full-stack engineer with 3+ years of experience building secure, scalable web and mobile applications. University of Nairobi graduate and CTO at Lilbel Solutions.</p></div></div>
-<div><img src="assets/yu-lin-160.webp" alt="Yu Lin" width="160" height="160" loading="lazy" decoding="async"><div><h3 class="c-h3">Yu Lin</h3><p class="c-role">Co-founder &amp; COO</p><p class="c-muted">Startup founder and senior backend engineer with 8+ years building production SaaS and distributed systems, including a real-time platform processing $6M+ in monthly transaction volume. M.S. in Computer Science from Northeastern University.</p></div></div>
-<div><img src="assets/gladys-nyabonyi-160.webp" alt="Gladys Nyabonyi" width="160" height="160" loading="lazy" decoding="async"><div><h3 class="c-h3">Gladys Nyabonyi</h3><p class="c-role">Co-founder &amp; CMO</p><p class="c-muted">Business owner and saving group (chama) member. Kenya-based market expert.</p></div></div>
-</div>
-</div></section>
-
-<section id="contact" class="c-sec c-contact" style="padding-top:0"><div class="c-wrap c-row">
-<p class="c-label">Contact</p>
-<div>
-<h2 class="c-h2">Talk to the founder.</h2>
-<a class="c-email c-link" href="mailto:admin@jgyholdings.com">admin@jgyholdings.com</a>
-<div><a class="c-btn c-btn--green" href="mailto:admin@jgyholdings.com?subject=SoraCredit%20enquiry">Email us</a></div>
-</div>
-</div></section>
-
-<section class="c-sec c-logos" style="padding-top:0" aria-labelledby="c-logos-h"><div class="c-wrap">
-<div class="c-logos-head"><h2 class="c-h2" id="c-logos-h">Where we’ve worked and studied</h2>
-<button type="button" class="c-marquee-toggle c-link" aria-pressed="false">Pause</button></div>
-</div>
-<div class="c-marquee"><div class="c-marquee-track">
-<ul>
-<li><img class="l-dartmouth" src="assets/logo-dartmouth.webp" alt="Dartmouth" width="260" height="196" loading="lazy" decoding="async"></li>
-<li><img class="l-uon" src="assets/logo-uon.webp" alt="University of Nairobi" width="284" height="132" loading="lazy" decoding="async"></li>
-<li><img class="l-trivelta" src="assets/logo-trivelta.webp" alt="Trivelta" width="480" height="82" loading="lazy" decoding="async"></li>
-<li><img class="l-rebet" src="assets/logo-rebet.svg" alt="ReBet" width="158" height="29" loading="lazy" decoding="async"></li>
-<li><img class="l-somtel" src="assets/logo-somtel.webp" alt="Somtel" width="340" height="152" loading="lazy" decoding="async"></li>
-<li><img class="l-later" src="assets/logo-later.svg" alt="Later" width="112" height="34" loading="lazy" decoding="async"></li>
-<li><img class="l-plymouth" src="assets/logo-plymouth-rock.svg" alt="Plymouth Rock Assurance" width="187" height="40" loading="lazy" decoding="async"></li>
-</ul>
-<ul aria-hidden="true">
-<li><img class="l-dartmouth" src="assets/logo-dartmouth.webp" alt="" width="260" height="196" loading="lazy" decoding="async"></li>
-<li><img class="l-uon" src="assets/logo-uon.webp" alt="" width="284" height="132" loading="lazy" decoding="async"></li>
-<li><img class="l-trivelta" src="assets/logo-trivelta.webp" alt="" width="480" height="82" loading="lazy" decoding="async"></li>
-<li><img class="l-rebet" src="assets/logo-rebet.svg" alt="" width="158" height="29" loading="lazy" decoding="async"></li>
-<li><img class="l-somtel" src="assets/logo-somtel.webp" alt="" width="340" height="152" loading="lazy" decoding="async"></li>
-<li><img class="l-later" src="assets/logo-later.svg" alt="" width="112" height="34" loading="lazy" decoding="async"></li>
-<li><img class="l-plymouth" src="assets/logo-plymouth-rock.svg" alt="" width="187" height="40" loading="lazy" decoding="async"></li>
-</ul>
-</div></div>
-<script>
-(function(){var b=document.querySelector('.c-marquee-toggle'),t=document.querySelector('.c-marquee-track');if(!b||!t)return;
-b.addEventListener('click',function(){var p=t.classList.toggle('is-paused');b.setAttribute('aria-pressed',p);b.textContent=p?'Play':'Pause';});})();
-</script>
+<main id="main">
+<section class="hero" id="top">
+  <div class="wrap"><div class="hero-text">
+    <h1>Loans for the businesses that keep Africa’s markets running.</h1>
+    <p>SoraCredit lends to saving groups. Applying is simple, there is no deposit, and the money arrives in hours.</p>
+    <div class="actions"><a class="btn btn-navy" href="#contact">Contact the founder</a><a class="btn btn-line" href="#traction">See our traction</a></div>
+  </div></div>
+  <svg class="market" viewBox="0 0 1000 860" role="img" aria-label="A market seen from above, with colourful parasols and the traders beneath them"></svg>
+  <button class="pause" type="button" aria-label="Pause animations"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M8 6v12M16 6v12"/><path class="i-play" d="M9 6l9 6-9 6z"/></svg></button>
 </section>
 
-<footer class="c-footer"><div class="c-wrap">
-<img src="assets/soracredit-logo-520.webp" alt="SoraCredit" width="520" height="100" loading="lazy" decoding="async">
-<span class="c-small c-muted">© 2026 SoraCredit</span>
-</div></footer>
+<section class="benefits wrap" id="benefits">
+  <div class="intro">
+    <h2><span class="sweep">Easy access to credit, together.</span></h2>
+    <p>Low rates, no deposit, and a loan your whole group can follow from a phone.</p>
+  </div>
+  <div class="tiles">
+    <article class="tile t-group">
+      <div class="art" id="people" aria-hidden="true"></div>
+      <h3>Loans for saving groups</h3>
+      <p>Your group applies together, and each member borrows a share.</p>
+    </article>
+    <article class="tile t-money">
+      <div class="art sms" aria-hidden="true">
+        <span class="from">SoraCredit</span>
+        <span class="bubble">Your loan is approved.</span>
+        <span class="bubble">The money has been sent to your M-Pesa.</span>
+      </div>
+      <h3>Money in hours</h3>
+      <p>Receive your loan through M-Pesa and keep up to date by SMS.</p>
+    </article>
+    <article class="tile t-score">
+      <div class="art" id="dial" aria-hidden="true"></div>
+      <h3>A credit score for your group</h3>
+      <p>We vet and score each group with our own technology.</p>
+    </article>
+    <article class="tile t-early">
+      <div class="art early" aria-hidden="true">
+        <span class="days"><i></i><i></i><i></i><i></i><i></i><i class="due"></i></span>
+        <span class="legend"><span>Paid early</span><span>Due date</span></span>
+      </div>
+      <h3>Early payments, rewarded</h3>
+      <p>Groups that pay ahead of time get rewarded for it.</p>
+    </article>
+  </div>
+</section>
+
+<section class="app wrap" id="app">
+  <h2><span class="sweep">Easy from the first tap.</span></h2>
+  <div class="phones">
+    <article>
+      <h3>Get started in minutes</h3>
+      <p>A simple application, without branch visits.</p>
+      <div class="phone"><div class="screen"><img src="/assets/app-welcome.webp" alt="App welcome screen: Borrow smart, grow together" width="540" height="1138"></div></div>
+    </article>
+    <article>
+      <h3>Track and repay your share</h3>
+      <p>See your loan, what you have paid and every payment.</p>
+      <div class="phone"><div class="screen ui" role="img" aria-label="App home screen showing your share of the loan, what you have paid and your payment history">
+        <p class="ui-title">Your share</p>
+        <div class="ui-card">
+          <span class="ui-dim">Your loan</span><strong class="ui-big">KES 11,000</strong>
+          <span class="ui-bar"><i style="--to:100%"></i></span>
+          <span class="ui-row"><span>Paid <b>KES 11,577</b></span><b>100%</b></span>
+        </div>
+        <span class="ui-btn">Lipa your share</span>
+        <div class="ui-card">
+          <span class="ui-dim">Your history</span>
+          <span class="ui-row ui-line"><span>You paid</span><em>KES 2,177</em></span>
+          <span class="ui-row ui-line"><span>You paid</span><em>KES 200</em></span>
+          <span class="ui-row ui-line"><span>You paid</span><em>KES 200</em></span>
+        </div>
+        <span class="ui-nav"><b>Home</b><span>Chama</span><span>Profile</span></span>
+      </div></div>
+    </article>
+    <article>
+      <h3>See your chama’s progress</h3>
+      <p>Every member’s repayments in one place.</p>
+      <div class="phone"><div class="screen ui" role="img" aria-label="App screen showing the group's loan and each member's repayments">
+        <p class="ui-title">Chama loan progress</p>
+        <div class="ui-card">
+          <span class="ui-dim">Total chama loan</span><strong class="ui-big">KES 60,000</strong>
+          <span class="ui-bar"><i style="--to:47%"></i></span>
+          <span class="ui-row"><span>Paid <b>47%</b></span><b>On plan</b></span>
+        </div>
+        <div class="ui-card">
+          <span class="ui-dim">Participating members</span>
+          <span class="ui-member"><span>You</span><span class="ui-bar"><i style="--to:100%"></i></span></span>
+          <span class="ui-member"><span>Member 2</span><span class="ui-bar"><i style="--to:66%"></i></span></span>
+          <span class="ui-member"><span>Member 3</span><span class="ui-bar"><i style="--to:57%"></i></span></span>
+          <span class="ui-member"><span>Member 4</span><span class="ui-bar"><i style="--to:38%"></i></span></span>
+          <span class="ui-member"><span>Member 5</span><span class="ui-bar"><i style="--to:33%"></i></span></span>
+        </div>
+        <span class="ui-nav"><span>Home</span><b>Chama</b><span>Profile</span></span>
+      </div></div>
+    </article>
+  </div>
+</section>
+
+<section class="traction" id="traction">
+  <svg class="contours" aria-hidden="true"></svg>
+  <div class="wrap">
+    <h2>Our traction so far</h2>
+    <dl>
+      <div style="--c:var(--green)"><dt>member growth in 2 months</dt><dd data-count>+1,967%</dd></div>
+      <div style="--c:var(--amber)"><dt>users</dt><dd data-count>310+</dd></div>
+      <div style="--c:var(--orchid)"><dt>defaults</dt><dd>0%</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="voices wrap" id="voices">
+  <div class="frame"><img src="/assets/vegetable-business-1600.webp" srcset="/assets/vegetable-business-800.webp 800w, /assets/vegetable-business-1600.webp 1600w" sizes="(min-width:900px) 45vw, 100vw" alt="A vegetable seller at her market stall" width="1600" height="1142" loading="lazy"></div>
+  <div>
+    <h2><span class="sweep">What our members say</span></h2>
+    <figure><blockquote>“I plan to grow my loan with SoraCredit to KES 100,000, working towards eventually building a house.”</blockquote><figcaption>Omondi Otieno</figcaption></figure>
+    <figure><blockquote>“SoraCredit’s loans are cheaper and friendlier. As members, we feel cared for and supported, so our hard work can bring us real benefits.”</blockquote><figcaption>Eunice Manano</figcaption></figure>
+  </div>
+</section>
+
+<section class="story" id="story"><div class="wrap">
+  <div>
+    <h2>The founder’s story</h2>
+    <p class="big">I grew up watching saving groups build family homes and pay school fees, one contribution at a time.</p>
+    <p class="big">SoraCredit exists to give those groups the fair, fast credit they’ve always deserved.</p>
+  </div>
+  <div class="frame"><img src="/assets/market-women-1600.webp" srcset="/assets/market-women-800.webp 800w, /assets/market-women-1600.webp 1600w" sizes="(min-width:900px) 45vw, 100vw" alt="Traders sitting among tomatoes, potatoes and greens at a market" width="1600" height="1067" loading="lazy"></div>
+</div></section>
+
+<section class="team wrap" id="team">
+  <h2><span class="sweep">The team</span></h2>
+  <ul class="people">
+    <li><img src="/assets/justine-moturi-160.webp" alt="" width="160" height="160"><div><h3>Justine Moturi</h3><p class="role">Co-founder and CEO</p><p>Former Lead Product Manager at Trivelta, with experience building payment infrastructure handling $500M a year for 3 million users. BA in Economics, Dartmouth College.</p></div></li>
+    <li><img src="/assets/wema-goodness-160.webp" alt="" width="160" height="160"><div><h3>Wema Goodness</h3><p class="role">Co-founder and CTO</p><p>Full-stack engineer with 3+ years building secure, scalable web and mobile apps. CTO at Lilbel Solutions and a University of Nairobi graduate.</p></div></li>
+    <li><img src="/assets/yu-lin-160.webp" alt="" width="160" height="160"><div><h3>Yu Lin</h3><p class="role">Co-founder and COO</p><p>Startup founder and senior backend engineer with 8+ years in SaaS and distributed systems, including a real-time platform processing $6M+ a month. MS in Computer Science, Northeastern University.</p></div></li>
+    <li><img src="/assets/gladys-nyabonyi-160.webp" alt="" width="160" height="160"><div><h3>Gladys Nyabonyi</h3><p class="role">Co-founder and CMO</p><p>Business owner, saving group (chama) member and expert in the Kenyan market.</p></div></li>
+  </ul>
+  <h3 class="logos-title">Where we’ve worked and studied</h3>
+  <ul class="logos">
+    <li><img src="/assets/logo-dartmouth.webp" alt="Dartmouth" style="--h:3.6rem"></li>
+    <li><img src="/assets/logo-uon.webp" alt="University of Nairobi" style="--h:3.4rem"></li>
+    <li><img src="/assets/logo-trivelta.webp" alt="Trivelta" style="--h:1.5rem"></li>
+    <li><img src="/assets/logo-rebet.svg" alt="ReBet" style="--h:1.6rem"></li>
+    <li><img src="/assets/logo-somtel.webp" alt="Somtel" style="--h:3rem"></li>
+    <li><img src="/assets/logo-later.svg" alt="Later" style="--h:2rem"></li>
+    <li><img src="/assets/logo-plymouth-rock.svg" alt="Plymouth Rock Assurance" style="--h:1.9rem"></li>
+  </ul>
+</section>
+
+<section class="contact wrap" id="contact"><div class="contact-box">
+  <svg viewBox="0 0 600 400" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+    <path fill="#EE8004" d="M330 -10C300 60 420 100 610 92L610 -10Z"/>
+    <path fill="#050542" d="M392 410C450 330 372 262 610 236L610 410Z"/>
+    <path fill="#E157C7" d="M452 410C500 350 452 300 610 280L610 410Z"/>
+  </svg>
+  <div>
+    <h2>Talk to the founder</h2>
+    <p>Ask about a loan for your saving group, or about working with SoraCredit.</p>
+    <a class="btn btn-navy" href="mailto:admin@jgyholdings.com?subject=SoraCredit%20enquiry">Email us</a>
+    <a class="mail" href="mailto:admin@jgyholdings.com">admin@jgyholdings.com</a>
+  </div>
+</div></section>
 </main>
-</body></html>
+
+<footer class="site-footer"><div class="wrap">
+  <img src="/assets/soracredit-logo-white-840.webp" alt="SoraCredit" width="840" height="162">
+  <p>Loans for Africa’s saving groups</p>
+  <p>© 2026 SoraCredit</p>
+</div></footer>
+</body>
+</html>
